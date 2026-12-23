@@ -27,9 +27,13 @@ export function floors(w) {
   }
 }
 /** Level ground at home: three houses for sale and the lighthouse. y is filled in when the ground is levelled. */
-export const PLOTS = { cabin: { x: 27, z: 181, a: 3.35, r: 4.6 }, house: { x: -30, z: 206, a: 1.75, r: 6.2 }, manor: { x: 4, z: 247, a: Math.PI, r: 8.6 }, beacon: { x: 15, z: 210, a: -2.28, r: 5.4 } };
+export const PLOTS = { cabin: { x: 27, z: 181, a: 3.35, r: 4.6 }, house: { x: -30, z: 206, a: 1.75, r: 6.2 }, manor: { x: 4, z: 247, a: Math.PI, r: 8.6 }, beacon: { x: 15, z: 210, a: -2.28, r: 5.4 }, tavern: { x: -25, z: 188, a: 1.72, r: 7.6 } };
 function plots(w) {
   const h = w.hf, S = 641; for (const P of Object.values(PLOTS)) { P.y = w.ground(P.x, P.z); const R = P.r + 9; for (let j = Math.floor(P.z + 340 - R); j <= P.z + 340 + R; j++) for (let i = Math.floor(P.x + 320 - R); i <= P.x + 320 + R; i++) { if (i < 0 || j < 0 || i >= S || j >= S) continue; const k = 1 - smooth(P.r, R, Math.hypot(i - 320 - P.x, j - 340 - P.z)); if (k > 0) h[j * S + i] = lerp(h[j * S + i], P.y, k); } }
 }
+/** The sea monster's bones run from the fire down to the beach: how big, how far down the middle lies, and which way. */
+export const BONES = { S: 1.05, at: 36, ux: -.24, uz: -.9708 };
+/** Metres to the side of the bones and along them, from the fire at (0, 196). */
+export const onBones = (x, z, r = 0) => { const a = x * BONES.ux + (z - 196) * BONES.uz, s = Math.abs(x * BONES.uz - (z - 196) * BONES.ux); return a > 8 && a < 70 && s < 5.4 + r; };
 export const homeFree = (x, z, r = 0) => !Object.values(PLOTS).some(P => Math.hypot(x - P.x, z - P.z) < P.r + r);
 export const onField = (x, z, r = 0) => ARENAS.some(D => Math.hypot(x - D.x, z - D.z) < FIELD + r) || wide(x, z) < 1.5 + r || !homeFree(x, z, r);

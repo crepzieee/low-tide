@@ -17,7 +17,7 @@ const place = (x, y, z, yaw = 0, s = 1, tiltX = 0, tiltZ = 0) => new M4().compos
 const TEX = ['rock_a', 'rock_n', 'timber_a', 'timber_n', 'wood_a', 'wood_n', 'emblem', 'crust_a', 'crust_n', 's_rip', 's_trod', 's_shell', 'g_moss', 'g_turf', 'noise', 'foam', 'mask', 'ocean_d', 'ocean_s', 'caustic', 'reef', 'leaves', 'kelp', 'beast_dog'];
 // how many times its own size away a thing is still drawn, where the usual 150 is a waste
 const THIN = { whale: 32, ship_plank_far: 26, ship_plank: 26, ship_iron: 12, ship_spar: 30, lantern: 260, sloop: 60 };
-const JSONS = ['layout', 'height', 'rocks', 'props', 'cave', 'ship', 'brig', 'isle', 'isles', 'sea', 'fish', 'reefs', 'home', 'trees', 'hold', 'weeds', 'arms', 'den', 'wild', 'beasts', 'more'];
+const JSONS = ['layout', 'height', 'rocks', 'props', 'cave', 'ship', 'brig', 'isle', 'isles', 'sea', 'fish', 'reefs', 'home', 'trees', 'hold', 'weeds', 'arms', 'den', 'wild', 'beasts', 'more', 'town'];
 export const ANIMALS = ['sardine', 'fusilier', 'neptune', 'parrot', 'knifejaw', 'lion', 'snap', 'trevally', 'cuda', 'grouper', 'tuna', 'moray', 'puffer', 'wrasse', 'anthias', 'chromis', 'clown', 'tang', 'ytang', 'butter', 'angel', 'hammer', 'blacktip', 'whaleshark', 'turtle', 'ray', 'shark', 'whale', 'redcrab', 'hermit', 'urchin', 'starfish']; TEX.push(...ANIMALS.map(n => 'fish_' + n));
 
 /** Things that never move: their place is worked out once and never looked at again. */
@@ -126,7 +126,7 @@ export class World {
   }
 
   unpack() {
-    for (const f of ['rocks', 'props', 'cave', 'ship', 'brig', 'isle', 'sea', 'fish', 'home', 'trees', 'hold', 'weeds', 'arms', 'den', 'wild', 'more', 'reefs']) for (const [n, d] of Object.entries(f === 'reefs' ? this.A.reefs.geo : this.A[f])) this.geom(n, d);
+    for (const f of ['rocks', 'props', 'cave', 'ship', 'brig', 'isle', 'sea', 'fish', 'home', 'trees', 'hold', 'weeds', 'arms', 'den', 'wild', 'more', 'town', 'reefs']) for (const [n, d] of Object.entries(f === 'reefs' ? this.A.reefs.geo : this.A[f])) this.geom(n, d);
     for (const [n, c] of [['palm0', .55], ['palm1', .6]]) this.tiny(n, c); for (const f of ['rocks', 'props', 'cave', 'ship', 'brig', 'isle', 'sea', 'fish', 'home', 'trees', 'hold', 'weeds', 'arms', 'isles', 'height']) this.A[f] = null; this.reefD = { spots: this.A.reefs.spots, mod: this.A.reefs.mod }; this.A.reefs = null;
   }
   /** The other hulls come in quietly after the game has started, a piece at a time, so nobody waits for a ship they do not own. */
@@ -170,7 +170,7 @@ export class World {
   }
   halos() {
     const quad = () => { const g = new T.InstancedBufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([-.5, -.5, 0, .5, -.5, 0, .5, .5, 0, -.5, .5, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]); return g; }, o = { transparent: true, depthWrite: false, blending: T.AdditiveBlending }, add = (g, v, f, n) => { const m = new T.Mesh(g, this.mk(v, f, {}, o)); m.frustumCulled = false; m.renderOrder = n; m.visible = false; this.scene.add(m); return m; };
-    const a = quad(), N = 48; this.hp = new T.InstancedBufferAttribute(new Float32Array(N * 4), 4).setUsage(T.DynamicDrawUsage); this.hc = new T.InstancedBufferAttribute(new Float32Array(N * 3), 3).setUsage(T.DynamicDrawUsage); a.setAttribute('pr', this.hp); a.setAttribute('lc', this.hc); a.instanceCount = 0; this.halo = add(a, G.V_HALO, G.F_HALO, 74);
+    const a = quad(), N = 80; this.hp = new T.InstancedBufferAttribute(new Float32Array(N * 4), 4).setUsage(T.DynamicDrawUsage); this.hc = new T.InstancedBufferAttribute(new Float32Array(N * 3), 3).setUsage(T.DynamicDrawUsage); a.setAttribute('pr', this.hp); a.setAttribute('lc', this.hc); a.instanceCount = 0; this.halo = add(a, G.V_HALO, G.F_HALO, 74);
     const b = quad(), M = 90, sd = new Float32Array(M * 4), r = rng(31); for (let i = 0; i < M * 4; i++) sd[i] = r(); b.setAttribute('sd', new T.InstancedBufferAttribute(sd, 4)); b.instanceCount = M; this.fly = add(b, G.V_FLY, G.F_FLY, 73);
   }
   /** The lamp on Lantern Rock: two slow arms of light that find you a long way out. */
@@ -180,7 +180,7 @@ export class World {
   }
   /** The nearest flames above water get a halo. Nothing to do by day. */
   halosTick(p) {
-    const on = (this.night || 0) > .02 && !this.uw; this.halo.visible = on; this.fly.visible = on && this.ground(p.x, p.z) > 1.2 && this.low > -.8; if (this.lbeam) { this.lbeam.visible = (this.night || 0) > .02 && !this.uw; this.lbeam.rotation.y = this.time * .32; this.lbeam.updateMatrix(); this.lbeam.matrixWorldNeedsUpdate = true; } if (!on) return; let n = 0; const P = this.hp.array, C = this.hc.array; for (const l of this.lights) { if (l.p.y < .3 || n >= 48 || l.dark) continue; if (Math.abs(l.p.x - p.x) > 1100 || Math.abs(l.p.z - p.z) > 1100) continue; const m = Math.max(l.c.x, l.c.y, l.c.z) || 1, i = n * 3; P.set([l.p.x, l.p.y, l.p.z, l.big || 1], n * 4); C[i] = l.c.x / m; C[i + 1] = l.c.y / m * .92; C[i + 2] = l.c.z / m * .8; n++; }
+    const on = (this.night || 0) > .02 && !this.uw; this.halo.visible = on; this.fly.visible = on && this.ground(p.x, p.z) > 1.2 && this.low > -.8; if (this.lbeam) { this.lbeam.visible = (this.night || 0) > .02 && !this.uw; this.lbeam.rotation.y = this.time * .32; this.lbeam.updateMatrix(); this.lbeam.matrixWorldNeedsUpdate = true; } if (!on) return; let n = 0; const P = this.hp.array, C = this.hc.array; for (const l of this.lights) { if (l.p.y < .3 || n >= 80 || l.dark) continue; if (Math.abs(l.p.x - p.x) > 1100 || Math.abs(l.p.z - p.z) > 1100) continue; const m = Math.max(l.c.x, l.c.y, l.c.z) || 1, i = n * 3; P.set([l.p.x, l.p.y, l.p.z, l.big || 1], n * 4); C[i] = l.c.x / m; C[i + 1] = l.c.y / m * .92; C[i + 2] = l.c.z / m * .8; n++; }
     this.halo.geometry.instanceCount = n; this.hp.needsUpdate = this.hc.needsUpdate = true;
   }
   /** The open sea's sky. `h` is seconds into a day of DAY: sun up, a long gold evening, then the moon. Returns how much night it is. */

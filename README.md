@@ -13,6 +13,7 @@ A first-person, open-world pirate game for Windows. Sail between 34 islands, rob
 - **Bosses and powers:** a grappling hook that swings you onto enemy ships, chain lightning, a horn that raises a ghost ship, and swords that throw fire, frost and poison
 - **A wanted level** with navy hunters and a commodore who remembers how your last fight ended
 - **Cursed treasure**, a fort heist, a crew you recruit and rescue, and any ship you can beat is yours to keep
+- **A home worth defending:** a sea monster's skeleton over the path, a tavern in an upturned hull, a trophy for every captain you beat, and raiders who sometimes come for your gold
 - **Reefs, caves, wrecks and sea life** to dive for, a day and night cycle, and a home island to build on
 - **Online co-op** for up to four players in the Windows version
 
@@ -20,6 +21,7 @@ A first-person, open-world pirate game for Windows. Sail between 34 islands, rob
 |---|---|
 | ![At the wheel](pictures/wheel.jpg) | ![The drowned commodore](pictures/drowned-commodore.jpg) |
 | ![Guards in the navy fort](pictures/fort-guards.jpg) | ![A sword that throws fire](pictures/fire-sword.jpg) |
+| ![Sea monster bones on the home beach](pictures/leviathan.jpg) | ![The Keelhauled Rat](pictures/tavern.jpg) |
 | ![Swinging onto an enemy ship](pictures/hook.jpg) | ![The Devil](pictures/the-devil.jpg) |
 
 ## How it is built

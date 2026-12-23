@@ -18,9 +18,9 @@ const HOME = [['Hagan', 'gunner', [1.12, .92, .80], 'Look at the weapons', 'smit
 
 // the rest of the village, where they stand or the round they walk
 const VILLAGE = [
-  ['Old Tobias', 'bosun', [.95, .95, .9], [[-31, 134], [-22, 150], [-12, 168], [-3, 182], [-12, 168], [-22, 150]], 'idle', ['A skull in the clouds means a hoard under it. Also three waves of the dead. Mostly the dead.', 'If the mountain starts to shake, get off it. Rocks come down where the red rings are.', 'Dolphins at the bow are good luck. A whale is just showing off.']],
+  ['Old Tobias', 'bosun', [.95, .95, .9], [[-31, 134], [-15.6, 131.5], [-10, 156], [-4, 180], [-10, 156], [-15.6, 131.5]], 'idle', ['A skull in the clouds means a hoard under it. Also three waves of the dead. Mostly the dead.', 'If the mountain starts to shake, get off it. Rocks come down where the red rings are.', 'Dolphins at the bow are good luck. A whale is just showing off.']],
   ['Sabine', 'mate', [1.1, .95, .85], [16.6, 188.4, 18.4, 190.6], 'talk', ['Hit them twice and they stagger. Hit them again and they stop caring. That is when you raise your guard.', 'Hold the right button and catch it on the steel. Then cut.', 'Red ones burn, blue ones slow you, green ones rot you. Kill the green ones first.']],
-  ['Dockhand Pim', 'gunner', [.9, 1, 1.1], [-20.6, 129.4, -17, 131], 'work', ['Nell sells a little sloop that turns on a coin. And a galleon. The galleon has opinions about shallow water.', 'A bigger sack means fewer trips. Pell sells those.', 'Press L for your log. Every line in it pays.']],
+  ['Dockhand Pim', 'gunner', [.9, 1, 1.1], [-27.4, 129.6, -24, 131], 'work', ['Nell sells a little sloop that turns on a coin. And a galleon. The galleon has opinions about shallow water.', 'A bigger sack means fewer trips. Pell sells those.', 'Press L for your log. Every line in it pays.']],
   ['Widow Crane', 'trader', [1.05, .9, 1], [[-14, 199], [2, 214], [10, 226], [24, 214], [14, 201], [2, 206]], 'idle', ['Those three houses are for sale. Pull the boards off one and it is yours.', 'Pell pays better if you own a good address. People are like that.', "The Devil lives on Devil's Thumb. Bring food. Bring a better sword than that."]] ];
 
 export class Folk {

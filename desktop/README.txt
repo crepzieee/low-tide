@@ -1,4 +1,4 @@
-LOW TIDE 1.2
+LOW TIDE 1.3
 
 Unzip the whole folder, then double-click "Low Tide.exe".
 Windows may say it does not know this app, because it is not signed by a company. Click "More info", then "Run anyway".
@@ -30,6 +30,16 @@ ENEMIES
 Two quick cuts stagger a skeleton. After that he swings straight through, so guard. Red ones burn, blue ones slow you, green ones poison. A powder monkey carries a keg: shoot him before he reaches you.
 A skull in the clouds hangs over an island under siege. Three waves, then the hoard is yours. If a mountain shakes, stay out of the red circles.
 Four more bosses wait on their islands. The Devil is on Devil's Thumb. Leave him for last.
+
+NEW IN 1.3
+- Home has a sea monster over the path: more than fifty metres of bones from the fire down to the beach. You walk out through its jaws.
+- The Keelhauled Rat, a tavern built from a ship turned upside down. Music, regulars with gossip, and a round for the house.
+- A stake under the ribs for every captain. Beat one and their hat, sword or crown goes up.
+- A wanted board with your own face on it. The price follows your wanted level.
+- Raiders. Once you own something worth taking, you may sail home into a raid, or find you just missed one. Most times nothing
+  happens, and after every raid there is a long quiet. They never take more than a tenth of your gold, and you can get it back:
+  beat them, or follow their smoke to the island where they are spending it.
+- Playing together: everybody needs 1.3.
 
 NEW IN 1.2
 Powers: beat the three captains and each leaves you one. V throws the grappling hook (a ship, a tree, an enemy), Z throws lightning, N blows the horn that calls a ghost ship to fight for you.

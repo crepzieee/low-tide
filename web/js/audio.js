@@ -1,5 +1,5 @@
 // Looping beds that crossfade by name, plus one-shots with distance and direction. Starts on the first tap or click.
-const BEDS = ['wash', 'sea', 'wind', 'roar', 'cave', 'creak', 'calm', 'chase'], SHOTS = ['cannon', 'splash', 'smash', 'bell', 'horn', 'drown', 'chest', 'deposit', 'swing', 'hit', 'clang', 'groan', 'hurt', 'bubble', 'coin0', 'coin1', 'coin2', 'gull0', 'gull1', 'gull2', ...['rock', 'sand', 'wet', 'wood'].flatMap(k => [0, 1, 2, 3].map(i => `step_${k}${i}`))];
+const BEDS = ['wash', 'sea', 'wind', 'roar', 'cave', 'creak', 'calm', 'chase', 'jig'], SHOTS = ['cannon', 'splash', 'smash', 'bell', 'horn', 'drown', 'chest', 'deposit', 'swing', 'hit', 'clang', 'groan', 'hurt', 'bubble', 'coin0', 'coin1', 'coin2', 'gull0', 'gull1', 'gull2', ...['rock', 'sand', 'wet', 'wood'].flatMap(k => [0, 1, 2, 3].map(i => `step_${k}${i}`))];
 export class Sound {
   constructor() { this.goal = {}; this.g = {}; this.buf = {}; this.vol = .8; this.ear = { x: 0, y: 0, z: 0, yaw: 0 }; }
   async start() {
