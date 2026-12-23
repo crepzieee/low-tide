@@ -1,4 +1,4 @@
-LOW TIDE 1.3.1
+LOW TIDE 1.4
 
 Unzip the whole folder, then double-click "Low Tide.exe".
 Windows may say it does not know this app, because it is not signed by a company. Click "More info", then "Run anyway".
@@ -30,6 +30,11 @@ ENEMIES
 Two quick cuts stagger a skeleton. After that he swings straight through, so guard. Red ones burn, blue ones slow you, green ones poison. A powder monkey carries a keg: shoot him before he reaches you.
 A skull in the clouds hangs over an island under siege. Three waves, then the hoard is yours. If a mountain shakes, stay out of the red circles.
 Four more bosses wait on their islands. The Devil is on Devil's Thumb. Leave him for last.
+
+NEW IN 1.4
+- New hands. Real fingers with three joints, nails, veins and creases, and proper sleeves: a wool coat with a braided cuff, or a rolled
+  shirt with a leather guard and a tattoo, depending on what you wear.
+- Every weapon is held properly: the fingers close round the handle, the guard sits over the knuckles, two hands go on the big ones.
 
 NEW IN 1.3.1
 - Crew are easy to find. Little Moses waits outside the tavern at home and joins for free. The others are green marks on the

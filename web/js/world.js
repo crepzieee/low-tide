@@ -14,10 +14,10 @@ export const DAY = 1200, SUNSET = 760; const key = (a, t) => { const f = clamp(t
 const unb64 = s => { const b = atob(s), a = new Uint8Array(b.length); for (let i = 0; i < a.length; i++) a[i] = b.charCodeAt(i); return a; };
 const place = (x, y, z, yaw = 0, s = 1, tiltX = 0, tiltZ = 0) => new M4().compose(new V3(x, y, z), new T.Quaternion().setFromEuler(new T.Euler(0, yaw, 0)).multiply(new T.Quaternion().setFromEuler(new T.Euler(tiltX, 0, tiltZ))), new V3(s, s, s));
 
-const TEX = ['rock_a', 'rock_n', 'timber_a', 'timber_n', 'wood_a', 'wood_n', 'emblem', 'crust_a', 'crust_n', 's_rip', 's_trod', 's_shell', 'g_moss', 'g_turf', 'noise', 'foam', 'mask', 'ocean_d', 'ocean_s', 'caustic', 'reef', 'leaves', 'kelp', 'beast_dog'];
+const TEX = ['rock_a', 'rock_n', 'timber_a', 'timber_n', 'wood_a', 'wood_n', 'emblem', 'crust_a', 'crust_n', 's_rip', 's_trod', 's_shell', 'g_moss', 'g_turf', 'noise', 'foam', 'mask', 'ocean_d', 'ocean_s', 'caustic', 'reef', 'leaves', 'kelp', 'beast_dog', 'hands_a', 'hands_n'];
 // how many times its own size away a thing is still drawn, where the usual 150 is a waste
 const THIN = { whale: 32, ship_plank_far: 26, ship_plank: 26, ship_iron: 12, ship_spar: 30, lantern: 260, sloop: 60 };
-const JSONS = ['layout', 'height', 'rocks', 'props', 'cave', 'ship', 'brig', 'isle', 'isles', 'sea', 'fish', 'reefs', 'home', 'trees', 'hold', 'weeds', 'arms', 'den', 'wild', 'beasts', 'more', 'town'];
+const JSONS = ['layout', 'height', 'rocks', 'props', 'cave', 'ship', 'brig', 'isle', 'isles', 'sea', 'fish', 'reefs', 'home', 'trees', 'hold', 'weeds', 'arms', 'den', 'wild', 'beasts', 'more', 'town', 'hands'];
 export const ANIMALS = ['sardine', 'fusilier', 'neptune', 'parrot', 'knifejaw', 'lion', 'snap', 'trevally', 'cuda', 'grouper', 'tuna', 'moray', 'puffer', 'wrasse', 'anthias', 'chromis', 'clown', 'tang', 'ytang', 'butter', 'angel', 'hammer', 'blacktip', 'whaleshark', 'turtle', 'ray', 'shark', 'whale', 'redcrab', 'hermit', 'urchin', 'starfish']; TEX.push(...ANIMALS.map(n => 'fish_' + n));
 
 /** Things that never move: their place is worked out once and never looked at again. */

@@ -24,7 +24,7 @@ const el = (t, c, x) => { const e = document.createElement(t); if (c) e.classNam
 export const icon = (k, c = '') => { const i = Math.max(0, PICS.indexOf(k)), e = el('i', 'ic ' + c); e.style.backgroundPosition = `${(i % 8) / 7 * 100}% ${(i / 8 | 0) / (ROWS - 1) * 100}%`; return e; };
 const figure = (k, c = '') => { const i = FK.indexOf(k), e = el('i', 'fig ' + c); e.style.backgroundPosition = `${i / (FK.length - 1) * 100}% 0`; return e; };
 /** Dresses one of the people: clothes are a body, a colour and a trim. */
-export function dress(p, k) { const F = FITS[k] || FITS.captain; p.set('uCoat', new T.Vector4(...(F[4] || [0, 0, 0]), F[5])); p.set('uGhost', F[5] === 4 && p.far !== 99 ? .45 : 0); }
+export function dress(p, k) { const F = FITS[k] || FITS.captain; if (p.outfit) return p.outfit(k, F[4], F[5]); p.set('uCoat', new T.Vector4(...(F[4] || [0, 0, 0]), F[5])); p.set('uGhost', F[5] === 4 ? .45 : 0); }
 
 export class Gear {
   constructor(game) { Object.assign(this, { G: game, A: game.arms, O: game.sail, hud: game.hud, bar: Array(8).fill(''), own: ['captain'], on: 'captain', worn: false }); game.gear = this; this.slots = [...Array(8)].map((_, i) => { const b = el('button', 'slot'), n = el('span', 'n', i + 1), c = el('span', 'c'); b.type = 'button'; b.append(n, el('i'), c); b.addEventListener('pointerdown', e => { e.preventDefault(); this.G.i.hits['n' + (i + 1)] = 1; }); this.hud.n.bar8.append(b); return { b, c, k: null }; }); }
