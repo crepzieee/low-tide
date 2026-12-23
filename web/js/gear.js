@@ -6,7 +6,7 @@ import { MATS, CARRY } from './build.js';
 import { SACKS } from './open.js';
 import { Person } from './people.js';
 /** Order of the little pictures in a/icons.webp, eight to a row. */
-const PICS = ['rust', 'cutlass', 'sabre', 'axe', 'bow', 'pistol', 'blunder', 'musket', 'trident', 'tide', 'food', 'lamp', 'sextant', 'coins', 'goblet', 'ingots', 'idol', 'pearl', 'crown', 'chest', 'sack', 'ball', 'arrow', 's', 'hat', 'band', 'mango', 'w', 'chart', 'f', 'hand', 'none', 'scimitar', 'rapier', 'great', 'frost', 'venom', 'ember', 'none', 'none', 'katana', 'anchor', 'harpoon', 'knife', 'pot', 'cross', 'double', 'duck', 'nock', 'mortar', 'bomb', 'plate', 'strap', 'stone', 'boots', 'flask', 'rod', 'fish'], ROWS = 8;
+const PICS = ['rust', 'cutlass', 'sabre', 'axe', 'bow', 'pistol', 'blunder', 'musket', 'trident', 'tide', 'food', 'lamp', 'sextant', 'coins', 'goblet', 'ingots', 'idol', 'pearl', 'crown', 'chest', 'sack', 'ball', 'arrow', 's', 'hat', 'band', 'mango', 'w', 'chart', 'f', 'hand', 'none', 'scimitar', 'rapier', 'great', 'frost', 'venom', 'ember', 'none', 'none', 'katana', 'anchor', 'harpoon', 'knife', 'pot', 'cross', 'double', 'duck', 'nock', 'mortar', 'bomb', 'plate', 'strap', 'stone', 'boots', 'flask', 'rod', 'fish', 'tooth', 'horn', 'talon'], ROWS = 8;
 /** price, name, words, whose body, colour of the coat (or 0), 1 gold trim 2 plain 3 striped 4 haunted */
 export const FITS = {
   captain: [0, "Captain's red coat", 'What you washed ashore in. Still turns heads.', 'captain', 0, 0],

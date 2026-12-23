@@ -17,7 +17,7 @@ const place = (x, y, z, yaw = 0, s = 1, tiltX = 0, tiltZ = 0) => new M4().compos
 const TEX = ['rock_a', 'rock_n', 'timber_a', 'timber_n', 'wood_a', 'wood_n', 'emblem', 'crust_a', 'crust_n', 's_rip', 's_trod', 's_shell', 'g_moss', 'g_turf', 'noise', 'foam', 'mask', 'ocean_d', 'ocean_s', 'caustic', 'reef', 'leaves', 'kelp', 'beast_dog', 'hands_a', 'hands_n'];
 // how many times its own size away a thing is still drawn, where the usual 150 is a waste
 const THIN = { whale: 32, ship_plank_far: 26, ship_plank: 26, ship_iron: 12, ship_spar: 30, lantern: 260, sloop: 60 };
-const JSONS = ['layout', 'height', 'rocks', 'props', 'cave', 'ship', 'brig', 'isle', 'isles', 'sea', 'fish', 'reefs', 'home', 'trees', 'hold', 'weeds', 'arms', 'den', 'wild', 'beasts', 'more', 'town', 'hands', 'cabin', 'steel', 'magic', 'fair'];
+const JSONS = ['layout', 'height', 'rocks', 'props', 'cave', 'ship', 'brig', 'isle', 'isles', 'sea', 'fish', 'reefs', 'home', 'trees', 'hold', 'weeds', 'arms', 'den', 'wild', 'beasts', 'more', 'town', 'hands', 'cabin', 'steel', 'magic', 'fair', 'saur', 'dino'];
 export const ANIMALS = ['sardine', 'fusilier', 'neptune', 'parrot', 'knifejaw', 'lion', 'snap', 'trevally', 'cuda', 'grouper', 'tuna', 'moray', 'puffer', 'wrasse', 'anthias', 'chromis', 'clown', 'tang', 'ytang', 'butter', 'angel', 'hammer', 'blacktip', 'whaleshark', 'turtle', 'ray', 'shark', 'whale', 'redcrab', 'hermit', 'urchin', 'starfish']; TEX.push(...ANIMALS.map(n => 'fish_' + n));
 
 /** Things that never move: their place is worked out once and never looked at again. */
@@ -126,7 +126,7 @@ export class World {
   }
 
   unpack() {
-    for (const f of ['rocks', 'props', 'cave', 'ship', 'brig', 'isle', 'sea', 'fish', 'home', 'trees', 'hold', 'weeds', 'arms', 'den', 'wild', 'more', 'town', 'cabin', 'steel', 'magic', 'fair', 'reefs']) for (const [n, d] of Object.entries(f === 'reefs' ? this.A.reefs.geo : this.A[f])) this.geom(n, d);
+    for (const f of ['rocks', 'props', 'cave', 'ship', 'brig', 'isle', 'sea', 'fish', 'home', 'trees', 'hold', 'weeds', 'arms', 'den', 'wild', 'more', 'town', 'cabin', 'steel', 'magic', 'fair', 'saur', 'reefs']) for (const [n, d] of Object.entries(f === 'reefs' ? this.A.reefs.geo : this.A[f])) this.geom(n, d);
     for (const [n, c] of [['palm0', .55], ['palm1', .6]]) this.tiny(n, c); for (const f of ['rocks', 'props', 'cave', 'ship', 'brig', 'isle', 'sea', 'fish', 'home', 'trees', 'hold', 'weeds', 'arms', 'isles', 'height']) this.A[f] = null; this.reefD = { spots: this.A.reefs.spots, mod: this.A.reefs.mod }; this.A.reefs = null;
   }
   /** The other hulls come in quietly after the game has started, a piece at a time, so nobody waits for a ship they do not own. */
@@ -252,7 +252,7 @@ export class World {
   /** Trees the size of cathedrals. The two on Two Trees are the only ones there. */
   giants(L) {
     const r = rng(505), big = [], put = (x, z, s) => big.push([x, this.ground(x, z) - .25 * s, z, r() * 6.28, s]); const c = this.sites['Two Trees']; put(c.x - 17, c.z - 4, 5.6); put(c.x + 14, c.z + 9, 4.9);
-    for (const [n, k] of [['Sleeping Giant', 26], ['Quiet Cay', 5], ['Green Hell', 9]]) { const s = this.sites[n]; for (let i = 0, got = 0; i < 900 && got < k; i++) { const a = r() * 6.28, q = s.r * .8 * Math.sqrt(r()), x = s.x + Math.cos(a) * q, z = s.z + Math.sin(a) * q, y = this.ground(x, z); if (y < 4 || Math.hypot(this.ground(x + 3, z) - y, this.ground(x, z + 3) - y) > 2 || taken(x, z, 6) || big.some(b => Math.hypot(b[0] - x, b[2] - z) < 24) || s.dig.some(d => Math.hypot(d[0] - x, d[1] - z) < 7)) continue; put(x, z, 2.7 + r() * 1.9); got++; } }
+    for (const [n, k] of [['Sleeping Giant', 26], ['Quiet Cay', 5], ['Green Hell', 9], ['Thunderfoot', 11]]) { const s = this.sites[n]; for (let i = 0, got = 0; i < 900 && got < k; i++) { const a = r() * 6.28, q = s.r * .8 * Math.sqrt(r()), x = s.x + Math.cos(a) * q, z = s.z + Math.sin(a) * q, y = this.ground(x, z); if (y < 4 || Math.hypot(this.ground(x + 3, z) - y, this.ground(x, z + 3) - y) > 2 || taken(x, z, 6) || big.some(b => Math.hypot(b[0] - x, b[2] - z) < 24) || s.dig.some(d => Math.hypot(d[0] - x, d[1] - z) < 7)) continue; put(x, z, 2.7 + r() * 1.9); got++; } }
     const near = (e, k) => big.some(b => Math.hypot(b[0] - e[0], b[2] - e[2]) < b[4] * k); for (const k in L) L[k] = L[k].filter(e => !near(e, k === 'tree' || k === 'palm' ? 2.6 : 1.1) && !(k === 'tree' && Math.hypot(e[0] - c.x, e[2] - c.z) < c.r)); this.big = big;
     for (let i = 0; i < 2; i++) this.scatter('tree' + i, big.filter((_, k) => k % 2 === i), { cell: 90, far: 150 }); for (const e of big) this.col.pole(e[0], e[1], e[2], .30 * e[4], 5 * e[4]);
   }

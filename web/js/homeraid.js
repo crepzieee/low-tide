@@ -49,7 +49,7 @@ export class HomeRaid {
   calm() { this.cool = RULES.calm[0] + Math.random() * (RULES.calm[1] - RULES.calm[0]); }
   /** They got away with some of it. It is never far, and never gone for good. */
   stolen(g) {
-    const G = this.G, w = this.w, c = w.camp, F = G.arms.F; this.calm(); const S = Object.entries(w.sites).filter(([, s]) => !['port', 'reef', 'atoll', 'hole'].includes(s.kind)).map(([n, s]) => [n, s, Math.hypot(s.x - c.x, s.z - c.z)]).filter(e => e[2] > 300).sort((a, b) => a[2] - b[2]).slice(0, 7);
+    const G = this.G, w = this.w, c = w.camp, F = G.arms.F; this.calm(); const S = Object.entries(w.sites).filter(([, s]) => !['port', 'reef', 'atoll', 'hole', 'valley'].includes(s.kind)).map(([n, s]) => [n, s, Math.hypot(s.x - c.x, s.z - c.z)]).filter(e => e[2] > 300).sort((a, b) => a[2] - b[2]).slice(0, 7);
     for (let i = 0; i < 60 && S.length; i++) { const [n, s] = pick(S), [x, z] = i < 30 && s.dig ? pick(s.dig) : [s.x + (Math.random() - .5) * s.r, s.z + (Math.random() - .5) * s.r], y = w.ground(x, z); if (y < 1.6 || G.tale.den({ x, y, z }) || !F.stand(x, z, y) || !F.stand(x + 5, z, y) || !F.stand(x, z + 5, y)) continue; this.loot = { x, z, n, g: g + 250, t: 1800, w: 0 }; break; }
     if (!this.loot) { G.bank += g; return; } G.save();
   }

@@ -1,9 +1,9 @@
 // What makes one island unlike the next: ice, ash, swamp, graves, giants. Also the open ground where four of the bosses stand.
 import { lerp, smooth } from './world.js';
 /** 1 ice, 2 ash, 3 swamp, 4 graves, 5 giant trees, 6 traps */
-export const LAND = { Frostjaw: 1, 'Cold Supper': 1, "Devil's Thumb": 2, 'Ember Crown': 2, 'Cinder Rock': 2, 'Lonely Fire': 2, Rotwater: 3, 'Lost Boot': 3, 'Jade Maze': 3, 'Dead Man': 4, 'Hangman Bay': 4, 'Two Trees': 5, 'Sleeping Giant': 5, 'Quiet Cay': 5, 'Table Rock': 6, 'High Table': 6 };
+export const LAND = { Frostjaw: 1, 'Cold Supper': 1, "Devil's Thumb": 2, 'Ember Crown': 2, 'Cinder Rock': 2, 'Lonely Fire': 2, Rotwater: 3, 'Lost Boot': 3, 'Jade Maze': 3, 'Dead Man': 4, 'Hangman Bay': 4, 'Two Trees': 5, 'Sleeping Giant': 5, 'Quiet Cay': 5, 'Table Rock': 6, 'High Table': 6, Thunderfoot: 7 };
 /** What the place is like, said once when you step ashore. */
-export const HELLO = ['', 'Cold enough to crack teeth. The dead here hit slow, and you go slow after.', 'The ground is warm. Watch the glowing cracks and jump the rings.', 'Do not breathe deep. The green ones burst.', 'Fresh graves, all of them open from the inside.', 'Nobody planted trees this big. Nobody cut one down either.', 'Somebody hid something here and did not want it found. Watch your feet.'];
+export const HELLO = ['', 'Cold enough to crack teeth. The dead here hit slow, and you go slow after.', 'The ground is warm. Watch the glowing cracks and jump the rings.', 'Do not breathe deep. The green ones burst.', 'Fresh graves, all of them open from the inside.', 'Nobody planted trees this big. Nobody cut one down either.', 'Somebody hid something here and did not want it found. Watch your feet.', 'The birds went quiet. Something heavy is walking about in there.'];
 /** isle, middle, floor, who, name, words when it wakes, weapon it leaves, gold, who helps it */
 export const ARENAS = [
   { isle: 'Dead Man', x: -252, z: -738, y: 10.2, boss: 'digger', name: 'The Gravedigger', hall: 'Potter\'s Field', wake: 'He buried a whole crew here. He wants the numbers even.', arm: 'great', prize: 900, help: 'zombie', land: 4 },
@@ -14,6 +14,9 @@ export const FIELD = 17;
 /** The navy's fort: level ground on top of High Table, gate toward +z. */
 export const FORT = { isle: 'High Table', x: 2646, z: -630, y: 34.6 };
 const wide = (x, z) => Math.hypot(Math.max(0, Math.abs(x - FORT.x) - 18), Math.max(0, Math.abs(z - FORT.z - 3) - 31));
+/** The dinosaurs' island: middle, size, where the gate of bones stands, the water she sleeps in, and the ground each of them keeps [x, y, z, r]. From tools/gen_valley.py */
+export const VALE = { x: -780, z: 1150, r: 270, gate: [-707, 1078, .75], inlet: [-758, 1014], zones: { rex: [-775, 7.9, 1249.5, 30], trike: [-681.4, 7.4, 1156.6, 31], spino: [-773.6, -.6, 1041.4, 34], nest: [-884.4, 28.2, 1151.5, 19], mid: [-768.4, 7.7, 1133.7, 26] } };
+const vale = (x, z, r) => Math.abs(x - VALE.x) < 270 && Math.abs(z - VALE.z) < 270 && Object.values(VALE.zones).some(q => Math.hypot(x - q[0], z - q[2]) < q[3] * .92 + r);
 export const landOf = n => LAND[n] || 0;
 /** Which kind of island a point is on, 0 for plain ones. */
 export function landAt(w, x, z) { for (const n in LAND) { const s = w.sites[n]; if (s && Math.hypot(x - s.x, z - s.z) < s.r * 1.25) return LAND[n]; } return 0; }
@@ -36,4 +39,4 @@ export const BONES = { S: 1.05, at: 36, ux: -.24, uz: -.9708 };
 /** Metres to the side of the bones and along them, from the fire at (0, 196). */
 export const onBones = (x, z, r = 0) => { const a = x * BONES.ux + (z - 196) * BONES.uz, s = Math.abs(x * BONES.uz - (z - 196) * BONES.ux); return a > 8 && a < 70 && s < 5.4 + r; };
 export const homeFree = (x, z, r = 0) => !Object.values(PLOTS).some(P => Math.hypot(x - P.x, z - P.z) < P.r + r);
-export const onField = (x, z, r = 0) => ARENAS.some(D => Math.hypot(x - D.x, z - D.z) < FIELD + r) || wide(x, z) < 1.5 + r || !homeFree(x, z, r);
+export const onField = (x, z, r = 0) => ARENAS.some(D => Math.hypot(x - D.x, z - D.z) < FIELD + r) || wide(x, z) < 1.5 + r || vale(x, z, r) || !homeFree(x, z, r);

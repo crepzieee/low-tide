@@ -1,4 +1,4 @@
-LOW TIDE 1.7
+LOW TIDE 1.8
 
 Unzip the whole folder, then double-click "Low Tide.exe".
 Windows may say it does not know this app, because it is not signed by a company. Click "More info", then "Run anyway".
@@ -31,6 +31,17 @@ ENEMIES
 Two quick cuts stagger a skeleton. After that he swings straight through, so guard. Red ones burn, blue ones slow you, green ones poison. A powder monkey carries a keg: shoot him before he reaches you.
 A skull in the clouds hangs over an island under siege. Three waves, then the hoard is yours. If a mountain shakes, stay out of the red circles.
 Four more bosses wait on their islands. The Devil is on Devil's Thumb. Leave him for last.
+
+NEW IN 1.8
+Thunderfoot, a new island far to the west. The chart only says "Here be dragons", and the chart is right. Land at the bone gate and walk in.
+- Raptors hunt you in packs. The little ones run away until there are enough of them. The longnecks and three-horns mind their own business until you stop minding yours.
+- Old Ironhorn guards the south field. His skull stops bullets. Stand in front of a boulder, wait for the charge, and step out of the way.
+- The Tide Queen lies in the lagoon with only her sail showing.
+- Grandmother is a very old tyrant in the north. When she lifts her foot, jump. When she roars, somebody answers.
+- Each of the three leaves a weapon: a horn, a claw and a tooth.
+- There is a nest. Take an egg if you must. Keep it for a minute and a bit and it hatches, and the thing that comes out thinks you are its mother. It follows you, sails with you, bites for you and grows.
+- Five new goals in the captain's log.
+Both players in an online game need 1.8. Your friends cannot see your baby raptor yet.
 
 NEW IN 1.7
 Your home island has things to do now.

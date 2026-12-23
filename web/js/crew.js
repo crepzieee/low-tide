@@ -8,7 +8,7 @@ import { SHIPS, SKIFFS } from './open.js';
 import { HOUSES } from './town.js';
 import { Person } from './people.js';
 import { Gear } from './gear.js';
-const ARMED = Object.keys(ARMS), V3 = T.Vector3, M4 = T.Matrix4, VER = 16, ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', MAX = 4, LOOKS = ['captain', 'gunner', 'mate', 'cook'], turn = (a, b, k) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * k, num = v => Number.isFinite(v) ? v : 0, r3 = v => Math.round(v * 1000) / 1000;
+const ARMED = Object.keys(ARMS), V3 = T.Vector3, M4 = T.Matrix4, VER = 17, ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', MAX = 4, LOOKS = ['captain', 'gunner', 'mate', 'cook'], turn = (a, b, k) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * k, num = v => Number.isFinite(v) ? v : 0, r3 = v => Math.round(v * 1000) / 1000;
 const broker = new URLSearchParams(location.search).get('broker');
 
 /** Another pirate, as you see them. */
@@ -89,7 +89,7 @@ export class Crew {
   act(...a) { if (this.on) this.tell({ t: 'do', a, by: this.id }); }
   /** Something another pirate did. The captain passes it on to the rest when this returns true. */
   play(k, a, M) {
-    const G = this.G, O = this.O, ours = O.cabin.play(k, a); if (ours !== null) return ours; const mine = O.craft.play(k, a, M); if (mine !== null) return mine; if (['pw', 'horn', 'yank', 'relic', 'heist', 'band', 'fair'].includes(k)) return G.more.play(k, a, M); const who = M?.name || 'Someone', l = G.loot.find(l => l.id === a[0]); switch (k) {
+    const G = this.G, O = this.O, ours = O.cabin.play(k, a); if (ours !== null) return ours; const mine = O.craft.play(k, a, M); if (mine !== null) return mine; if (['pw', 'horn', 'yank', 'relic', 'heist', 'band', 'fair', 'saur'].includes(k)) return G.more.play(k, a, M); const who = M?.name || 'Someone', l = G.loot.find(l => l.id === a[0]); switch (k) {
       case 'hit': if (this.host) G.arms.hurtFoe(a[0], num(a[1]), num(a[2]), num(a[3]), a[4] > 1 ? 2 : 1, Math.sign(num(a[5])), clamp(num(a[6]) | 0, 0, 4)); return false; case 'own2': if (this.guest && a[0]) { O.own.prizes = G.more.fleet.clean(a[0].prizes); O.own.fleet = (Array.isArray(a[0].fleet) ? a[0].fleet : []).map(String); G.more.fleet.enter(); } return false; case 'sky': if (this.guest) G.more.curse.aim(num(a[0]), num(a[1]), num(a[2]), clamp(a[3] | 0, 0, 2)); return false; case 'bite': if (!M || M.id === 0) if (a[0] === this.id) G.arms.bite(clamp(num(a[1]), 0, .5), num(a[2]), num(a[3]), String(a[4]).slice(0, 40), clamp(num(a[5]) | 0, 0, 3)); return false; case 'wake': G.arms.woke(num(a[0]), num(a[1])); return false; case 'lay': if (this.guest) O.lay(a[0], num(a[1]), num(a[2]), num(a[3]), a[4]); return false;
       case 'take': if (l && !l.taken) { l.grab(); if (l.gold > 199) this.hud.say(`${who} has the ${l.name.toLowerCase()}.`); } return true;
       case 'crack': if (l && !l.taken) G.crack(l, true); return true;
