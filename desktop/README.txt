@@ -1,4 +1,4 @@
-LOW TIDE 1.6
+LOW TIDE 1.7
 
 Unzip the whole folder, then double-click "Low Tide.exe".
 Windows may say it does not know this app, because it is not signed by a company. Click "More info", then "Run anyway".
@@ -31,6 +31,19 @@ ENEMIES
 Two quick cuts stagger a skeleton. After that he swings straight through, so guard. Red ones burn, blue ones slow you, green ones poison. A powder monkey carries a keg: shoot him before he reaches you.
 A skull in the clouds hangs over an island under siege. Three waves, then the hoard is yours. If a mountain shakes, stay out of the red circles.
 Four more bosses wait on their islands. The Devil is on Devil's Thumb. Leave him for last.
+
+NEW IN 1.7
+Your home island has things to do now.
+- A drowned stone king 46 metres tall stands in the bay with a burning lamp.
+- The Long Gull, an airship tied up over the village. Ride the lift up (E at the rope), open the sky chest once a day, then take the line from her bow down to your ship. The balloon bounces.
+- Big Lad, the cannon on the beach. Climb in with E, look where you want to go, click. Three rings of barrels in the bay pay out once a day. You can also land on the airship.
+- The Pit. Talk to Mad Marlow and walk in. Every round is worse and adds to the pot. Leave between rounds and the gold is yours. Get beaten and he keeps it. Round ten is the Pit King. Nobody dies in the Pit.
+- A shooting gallery. Dead-Eye Dolores lends you a bow. 45 seconds.
+- Fishing. Barnacle Jo on the pier lends you a rod: hold click to cast, click when the float goes under, then pull against the fish with A and D and hold click to wind when it rests. 17 kinds, from sardines to a 320 kilo tuna. It works off your ship too.
+- Liar's dice against Quiet Isolde in the tavern, for up to 600 gold.
+- Ten new goals in the captain's log.
+Fixed: the bag (Tab) did not open in 1.6.
+Both players in an online game need 1.7.
 
 NEW IN 1.6
 Magic. Old Fathom lives in the crooked tower on the hill above your camp, and he sells spells. The first one is free. There are fifteen:

@@ -64,7 +64,7 @@ export class Cabin {
   foul(x, z, R) { return FIT.some(([, , , , , w, h], i) => w && Math.abs(x - this.at[i][0]) < w + R * .8 && Math.abs(z - this.at[i][2]) < h + R * .8); }
   // ---- your chest: treasure put in here is safe, whatever happens to you or the ship ----
   kilos() { return this.trunk.reduce((a, q) => a + q.kg, 0); }
-  keeps(l) { return !RELICS[l.kind] && l.kind !== 'key'; }
+  keeps(l) { return !l.fish && !RELICS[l.kind] && l.kind !== 'key'; }
   stash(l) { const G = this.G; if (this.trunk.length >= ROOM || !this.keeps(l) || !G.bag.includes(l)) return false; const q = { u: Math.random().toString(36).slice(2, 9), kind: l.kind, name: l.name, gold: l.gold, kg: l.kg, isChest: l.isChest }; G.bag = G.bag.filter(o => o !== l); G.p.kg = G.weight(); this.trunk.push(q); this.crew?.act('trunk', 'in', q); return true; }
   fetch(q) { const G = this.G; if (!this.trunk.includes(q) || G.weight() + q.kg > this.p.cap) return false; this.trunk = this.trunk.filter(o => o !== q); this.crew?.act('trunk', 'out', q.u, q.kind); const l = this.husk(q); G.bag.push(l); G.p.kg = G.weight(); return true; }
   /** The thing itself, out of sight until somebody drops it. */

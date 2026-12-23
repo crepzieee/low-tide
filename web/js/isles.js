@@ -27,7 +27,7 @@ export function floors(w) {
   }
 }
 /** Level ground at home: three houses for sale and the lighthouse. y is filled in when the ground is levelled. */
-export const PLOTS = { cabin: { x: 27, z: 181, a: 3.35, r: 4.6 }, house: { x: -30, z: 206, a: 1.75, r: 6.2 }, manor: { x: 4, z: 247, a: Math.PI, r: 8.6 }, beacon: { x: 15, z: 210, a: -2.28, r: 5.4 }, tavern: { x: -25, z: 188, a: 1.72, r: 7.6 }, wizard: { x: -13, z: 230.5, a: 2.777, r: 6 } };
+export const PLOTS = { cabin: { x: 27, z: 181, a: 3.35, r: 4.6 }, house: { x: -30, z: 206, a: 1.75, r: 6.2 }, manor: { x: 4, z: 247, a: Math.PI, r: 8.6 }, beacon: { x: 15, z: 210, a: -2.28, r: 5.4 }, tavern: { x: -25, z: 188, a: 1.72, r: 7.6 }, wizard: { x: -13, z: 230.5, a: 2.777, r: 6 }, pit: { x: 82, z: 184, a: -1.9, r: 14 }, range: { x: 61, z: 143, a: 0, r: 13 } };
 function plots(w) {
   const h = w.hf, S = 641; for (const P of Object.values(PLOTS)) { P.y = w.ground(P.x, P.z); const R = P.r + 9; for (let j = Math.floor(P.z + 340 - R); j <= P.z + 340 + R; j++) for (let i = Math.floor(P.x + 320 - R); i <= P.x + 320 + R; i++) { if (i < 0 || j < 0 || i >= S || j >= S) continue; const k = 1 - smooth(P.r, R, Math.hypot(i - 320 - P.x, j - 340 - P.z)); if (k > 0) h[j * S + i] = lerp(h[j * S + i], P.y, k); } }
 }
