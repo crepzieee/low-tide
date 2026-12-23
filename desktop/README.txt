@@ -1,4 +1,4 @@
-LOW TIDE 1.3
+LOW TIDE 1.3.1
 
 Unzip the whole folder, then double-click "Low Tide.exe".
 Windows may say it does not know this app, because it is not signed by a company. Click "More info", then "Run anyway".
@@ -30,6 +30,10 @@ ENEMIES
 Two quick cuts stagger a skeleton. After that he swings straight through, so guard. Red ones burn, blue ones slow you, green ones poison. A powder monkey carries a keg: shoot him before he reaches you.
 A skull in the clouds hangs over an island under siege. Three waves, then the hoard is yours. If a mountain shakes, stay out of the red circles.
 Four more bosses wait on their islands. The Devil is on Devil's Thumb. Leave him for last.
+
+NEW IN 1.3.1
+- Crew are easy to find. Little Moses waits outside the tavern at home and joins for free. The others are green marks on the
+  chart (M), and the barkeep tells you who is looking for a ship.
 
 NEW IN 1.3
 - Home has a sea monster over the path: more than fifty metres of bones from the fire down to the beach. You walk out through its jaws.

@@ -3,7 +3,7 @@ import * as T from 'three';
 import { clamp, lerp, smooth } from './world.js';
 import { Person } from './people.js';
 import { DK, QD } from './brig.js';
-import { FORT } from './isles.js';
+import { FORT, PLOTS } from './isles.js';
 const V3 = T.Vector3, M4 = T.Matrix4, pick = a => a[Math.random() * a.length | 0], wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), at = (x, y, z, a) => new M4().makeTranslation(x, y, z).multiply(new M4().makeRotationY(a));
 /** n: name. f: first name. who, coat: body and clothes. home: where they wait to be found. cost: what it takes. does: what you get. */
 export const HANDS = {
@@ -12,7 +12,7 @@ export const HANDS = {
     bark: { idle: ['I have named the cannons. Do not touch Margaret.', 'Bet you fifty I can hit that gull. Never mind. Bet you fifty I could have.', 'Whoever stacked this shot stacked it like a farmer.', 'My mother wanted me to be a nun. Can you imagine the noise.'], foe: ['Company! Turn her side on and stand back!', 'Oh good. I was getting bored.', 'Finally, somebody to talk to. Loading!'], navy: ['Navy colours. I trained half those gunners. Badly, on purpose.'], prize: ['You want to keep that one? Fine. I am re-naming the cannons.'], board: ['Boots on our deck! Rude!'], hurt: ['You are bleeding on my powder. Stop that.'], arm: ['What in the seven hells is THAT? Shoot it! Shoot it twice!'], relic: ['That thing in your sack just looked at me. With MY bad eye.'] },
     held: ['Took you long enough. I have been insulting the guard for two days and I was running out of material.'] },
   moses: { n: 'Little Moses', f: 'Moses', who: 'bosun', tint: [.92, 1.02, 1.1], hat: 'hat_band', arm: 'w_axe', scale: 1.13, cost: 0, does: 'Patches holes twice as fast.',
-    meet: ['Do not come closer. Sorry. Come closer. It has been a long time since a face.', 'My ship hit a rock. I fixed it. It hit another rock. I fixed that. Then it was mostly rocks and I built this fire.', 'Is that your ship? She is sad on the left side. I can hear it. Take me with you and I will keep her dry. No gold. Only planks.'],
+    meet: ['Do not come closer. Sorry. Come closer. It has been a long time since a face.', 'My ship hit a rock. I fixed it. It hit another rock. I fixed that. Then it was mostly rocks, and I swam here.', 'Is that your ship? She is sad on the left side. I can hear it. Take me with you and I will keep her dry. No gold. Only planks.'],
     bark: { idle: ['She creaks in B flat today. Yesterday it was C. I worry.', 'I made a small chair. Nobody fits in it. I like it anyway.', 'Do you ever think about how much water there is? I do. All of it. Every night.', 'I put a biscuit in the bilge for the rats. They work hard too.'], foe: ['Oh no. Oh no. I just finished sanding her.', 'Please do not let them put holes in her.'], navy: ['Navy. They are very tidy. They hit very hard.'], prize: ['Two ships. Now I can worry twice.'], board: ['Get OFF her! You are scratching the varnish!'], hurt: ['Sit down. I can fix ships. How different can it be?'], arm: ['It is hugging her. It is hugging her too hard!'], relic: ['The planks do not like what you brought aboard. They told me.'] },
     held: ['They put me in a room with no wood in it. Stone. Everything stone. Can we go now please.'] },
   malone: { n: 'Fingers Malone', f: 'Malone', who: 'trader', tint: [1.05, .82, 1.02], hat: 'hat_tri', arm: 'w_rapier', cost: 0, does: 'Gets you a fifth more for your loot, and knows locks.',
@@ -28,7 +28,7 @@ export class Band {
   constructor(G) {
     Object.assign(this, { G, w: G.w, O: G.sail, p: G.p, s: G.s, hud: G.hud, b: {}, runs: [] }); for (const k of KEYS) { const H = HANDS[k], p = new Person(G.w.cast, H.who, { far: 12, tint: H.tint }); if (H.hat) p.wear(H.hat); p.scale = H.scale || 1; p.g.visible = false; this.b[k] = { k, H, p, x: 0, y: DK, z: 4, yaw: 0, sp: 0, rest: 1, sw: 0, cd: 0, down: 0 }; }
     // the three who can simply be asked
-    const w = this.w, P = w.sites['Port Mercy'], f = w.sites['Lonely Fire'].dig[2], a = w.sites['Old Nan'].dig.find(q => w.ground(...q) > 1.5) || w.sites['Old Nan'].dig[0]; for (const [k, x, z, yaw, act] of [['bess', P.x + 5.6, P.z + 62 + 17.4, -.4, 'talk'], ['moses', f[0] + 1.7, f[1] + 1.0, -2.1, 'look'], ['agony', a[0], a[1], .5, 'idle']]) { const H = HANDS[k], b = this.b[k], q = { name: H.n, act, say: ['.'], n: 0, x, z, y: w.ground(x, z) + .02, yaw, home: yaw, p: b.p, off: false, on: () => this.meet(k, q) }; b.folk = q; this.O.folk.l.push(q); }
+    const w = this.w, P = w.sites['Port Mercy'], f = new V3(.25, 0, 8.1).applyMatrix4(this.O.old.M), a = w.sites['Old Nan'].dig.find(q => w.ground(...q) > 1.5) || w.sites['Old Nan'].dig[0]; for (const [k, x, z, yaw, act] of [['bess', P.x + 5.6, P.z + 62 + 17.4, -.4, 'talk'], ['moses', f.x, f.z, PLOTS.tavern.a, 'look'], ['agony', a[0], a[1], .5, 'idle']]) { const H = HANDS[k], b = this.b[k], q = { name: H.n, act, say: ['.'], n: 0, x, z, y: k === 'moses' ? f.y + .1 : w.ground(x, z) + .02, yaw, home: yaw, p: b.p, off: false, on: () => this.meet(k, q) }; b.folk = q; this.O.folk.l.push(q); }
     this.load();
   }
   get guest() { return this.G.arms.guest; } get crew() { return this.G.crew; }
@@ -44,6 +44,12 @@ export class Band {
   /** What Malone's way with people adds to a sale. */
   get cut() { return this.has('malone') ? 1.2 : 1; }
 
+  /** Who is still out there, for the chart: [x, z, name, where, what it takes]. */
+  waiting() { return KEYS.filter(k => !this.st[k] || this.st[k] === 2).map(k => { const q = this.b[k].folk, H = HANDS[k]; return this.st[k] === 2 || !q ? [FORT.x, FORT.z, H.n, 'in the cell of the navy fort on High Table', 'Break in and open the door'] : [q.x, q.z, H.n, { bess: 'at Port Mercy', moses: 'outside the tavern at home', agony: 'on Old Nan' }[k], H.cost ? `${H.cost} gold` : 'Free']; }); }
+  /** Until somebody has joined, the free one is marked while you are at home. */
+  marks() { const q = this.b.moses.folk, p = this.p.p, D = Math.hypot(p.x - q.x, p.z - q.z); return this.st.moses || this.aboard.length || D > 130 || D < 6 ? [] : [[q.x, q.z, 'Little Moses, crew for hire', false]]; }
+  /** What the tavern tells you when you are short of hands. */
+  tip() { const l = this.waiting(), q = l.find(e => e[4] === 'Free') || l.find(e => e[4].endsWith('gold')) || l[0]; return q ? `You need hands? ${q[2]} is ${q[3]}. ${q[4]}. It is on your chart.` : ''; }
   // ---- asking ----
   meet(k, q) { const H = HANDS[k], G = this.G, poor = H.cost > G.bank; q.busy = 9; this.hud.story(H.n, [...H.meet, `${H.does}${H.cost ? ` ${H.cost} gold.` : ''}${poor ? ' You cannot pay that yet.' : ''}`], () => { if (poor || this.st[k]) return; if (this.guest) return this.crew.act('band', 'join', k); G.bank -= H.cost; this.join(k); }, poor ? 'Come back later' : H.cost ? `Hire for ${H.cost} gold` : 'Welcome aboard'); }
   join(k) { if (this.st[k] === 1) return; this.put(k, 1); this.crew?.act('band', 'joined', k); this.joined(k); this.G.more.sync(); this.G.save(); }

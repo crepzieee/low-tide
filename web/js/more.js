@@ -23,7 +23,7 @@ export class More {
   play(k, a, M) { if (k === 'pw' || k === 'horn' || k === 'yank') { this.powers.play(k, a, M?.id ?? 0); return k === 'pw'; } if (k === 'relic') this.curse.play(a); else if (k === 'heist') this.heist.play(a, M); else if (k === 'band') this.band.play(a); return false; }
   // ---- what the rest of the game asks ----
   station(use, E, H, down, d) { return this.curse.station(use, E) || this.heist.station(use, E, H, down, d); }
-  marks() { return [...this.curse.marks(), ...this.heist.marks(), ...this.home.marks()]; }
+  marks() { return [...this.band.marks(), ...this.curse.marks(), ...this.heist.marks(), ...this.home.marks()]; }
   line() { return this.home.line() || this.heist.line() || this.curse.line(); }
   noise(q, r) { if (this.guest) return; this.heist.noise(q, r); }
   died(why) { const G = this.G; if (this.guest) return; this.home.died(); this.law.lost(); if (this.curse.on && !(G.crew?.on)) this.curse.end('lost'); const g = G.sail.ghost, navy = g.on && g.role > 3 && g.p.distanceTo(G.p.p) < 160, fort = this.heist.awake && G.p.p.distanceTo(this.heist.c) < 90; if (navy || fort) this.band.capture(navy ? 'You went down and the navy helped itself.' : 'They came looking for you when you did not come back.'); void why; }
