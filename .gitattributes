@@ -1,2 +1,4 @@
 # the game is JavaScript; the Python only generates its models
 tools/** linguist-detectable=false
+web/js/*.js linguist-generated=false linguist-detectable
+web/index.html linguist-detectable=false
