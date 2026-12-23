@@ -1,0 +1,77 @@
+LOW TIDE: CREDITS AND LICENCES
+
+SEA ANIMALS
+Fish photo scans by ffish.asia and floraZia, CC0 (public domain).
+"Shark" by Optic_idealist, https://sketchfab.com/3d-models/shark-8bcd4d861bd84e87b2832e83c9cb898b
+  CC BY 4.0, https://creativecommons.org/licenses/by/4.0/  Changed: simplified, retextured to one small sheet, animated in a shader.
+"Blue Whale - Textured" by Bohdan Lvov, https://sketchfab.com/3d-models/blue-whale-textured-d24d19021c724c3a9134eebcb76b0e0f
+  CC BY 4.0, https://creativecommons.org/licenses/by/4.0/  Changed: as above.
+Turtle, rays, whale shark, hammerhead and some reef fish come from reef-aquarium by CVC Web Solutions, MIT licence (text below).
+  Those models were made with an AI model tool. If the game is ever sold on a store that asks about AI content, say so there.
+
+PEOPLE
+Fox (the hellhounds and jackals): model by PixelMannen, CC0; rig and animation by tomkranis, glTF conversion by @AsoboStudio and @scurest,
+  CC BY 4.0, https://creativecommons.org/licenses/by/4.0/  Changed: simplified, reshaped, recoloured in a shader.
+Stag (the deer): Quaternius, CC0.
+Microsoft Rocketbox avatars, MIT licence (text below), https://github.com/microsoft/Microsoft-Rocketbox
+  Changed: simplified, clothes and faces repainted, hats, beards and belts added.
+Skeletons: "BodyParts3D, (c) The Database Center for Life Science licensed under CC Attribution 4.0 International"
+  https://creativecommons.org/licenses/by/4.0/  Changed: simplified, joined into one body and posed.
+
+GROUND AND GRASS
+Sand and turf photo scans by ambientCG, https://ambientcg.com, and grass blades by Poly Haven, https://polyhaven.com, CC0 (public domain).
+
+LETTERING
+IM Fell English by Igino Marini, SIL Open Font License 1.1.
+
+CODE
+three.js, three-mesh-bvh, PeerJS: MIT licence. Picture enlarging after AMD FidelityFX Super Resolution 1.0,
+Copyright (c) 2021 Advanced Micro Devices, Inc., MIT licence (same text as below). Electron: MIT licence, see LICENSE and LICENSES.chromium.html in this folder.
+
+------------------------------------------------------------
+reef-aquarium
+MIT License
+
+Copyright (c) 2026 CVC Web Solutions
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------
+Microsoft Rocketbox
+MIT License
+
+Copyright (c) 2020 Microsoft
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

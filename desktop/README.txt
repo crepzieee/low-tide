@@ -1,0 +1,57 @@
+LOW TIDE 1.2
+
+Unzip the whole folder, then double-click "Low Tide.exe".
+Windows may say it does not know this app, because it is not signed by a company. Click "More info", then "Run anyway".
+
+WASD walk or swim, Shift run, Space jump, E use
+M chart, F lantern, G drop your last find, right mouse spyglass
+Swimming: look down and press W to dive. You swim where you look. Space goes up, C goes down.
+You cannot drown. Light the lantern (F) in caves. A fin at the surface is a shark: it can bite, and it can be killed.
+
+THE STORY
+Talk to Marrow, the old cook by the fire. The gold line in the top left corner always says what to do next, and red marks on the compass and the chart show where.
+Marrow gives you a chart with every island and the four boss fights. Open it with M and click a place to set your course, then follow the gold mark.
+
+FIGHTING
+Left click swings. Click again during a swing to chain three cuts. Hold it down and let go for one heavy blow.
+Right click guards with a blade and aims with a bow or a gun. A guard stops most blows from the front, but not lead.
+Bow: hold left click to draw, let go to loose. Arrows stay where they hit: walk over one or press E to pull it out. Enemies drop theirs when they fall. Guns load by themselves after each shot, and not under water.
+Number keys 1 to 8 use what is on the bar at the bottom. Q and the mouse wheel change weapon, X puts it away.
+Tab opens your bag: weapons, treasure, supplies and clothes. Drag things onto the bar.
+
+GOLD
+Loot goes in your sack. Climb aboard and press E beside the main mast to stack it on the deck. Sail it to your pier or Port Mercy, then hold E at the pile to sell it. If the ship ever sinks, your crew rows you home and saves half the pile.
+At home, Pell by the fire buys everything you find, and sells clothes. Each day he pays half again for one kind of thing. Hagan's stall sells weapons, arrows and lead. Nell at the foot of the pier sells ships and works on the one you have.
+
+L opens the captain's log: goals to work through, each one pays gold when it is done.
+Three houses stand boarded up at home. Buy one at its door: a bed, a roof, and Pell pays better for your loot. Nell sells ships from a small sloop to a three-masted galleon. Pell sells bigger sacks.
+
+ENEMIES
+Two quick cuts stagger a skeleton. After that he swings straight through, so guard. Red ones burn, blue ones slow you, green ones poison. A powder monkey carries a keg: shoot him before he reaches you.
+A skull in the clouds hangs over an island under siege. Three waves, then the hoard is yours. If a mountain shakes, stay out of the red circles.
+Four more bosses wait on their islands. The Devil is on Devil's Thumb. Leave him for last.
+
+NEW IN 1.2
+Powers: beat the three captains and each leaves you one. V throws the grappling hook (a ship, a tree, an enemy), Z throws lightning, N blows the horn that calls a ghost ship to fight for you.
+The bosses' swords have one too: hold left click for the heavy blow and it sends out a wave of fire, frost, poison or water.
+Wanted: the skulls in the top right corner. Robbing honest ships raises them, and the navy comes looking. Commodore Thorne remembers how it went last time. Silas takes bribes.
+Cursed treasure: a red mark, a fortune, and something that wants it back. Sell it to Pell, or hold G to throw it away.
+The navy vault is on High Table. Stay out of sight, press E when the needle is in the gold, or hold E and use the powder keg. The cell beside it may have somebody in it.
+Crew: Bess in Port Mercy, Moses on Lonely Fire, Sister Agony on Old Nan, Malone in the fort's cell. The navy can take them. You can take them back.
+Any ship: swing aboard, beat her captain, hold E at her wheel. Nell looks after three of them: sail one, bring one along, send one out robbing, or sell her.
+
+Building: hold E on trees, palms, bushes and small rocks to gather. B opens the build menu, R turns the piece, left click sets it down, then hold E to put the materials in.
+Boats you build go in shallow water. Beds: sleep the night away, and wake there if you die. Torches and fires keep the light on.
+On your ship: press E on deck to go to the wheel. W sails forward and she keeps going, S slows her and then backs up, A and D steer, E lets go. The anchor comes up by itself.
+At a cannon: mouse aims, left click fires. Each gun has six shots beside it. More are in the magazine under the main deck: go down the hatch, E to pick up eight, E at a gun to load it. Port Mercy sells more.
+Your cabin is through the doors under the wheel. Stand in it and press B to furnish it. The bed is yours to sleep in.
+Fruit: look up at a palm, mango or banana plant and hold E. H eats one.
+Ghost ships can attack anywhere, day or night. Three good hits beat one. Red raiders try to ram you, so turn away or shoot first. Merchants run, so chase them. You can ram too. Beat three ships and the Sunken Crown comes looking for you, and she takes a lot more than three hits. Then press E at your rail to swing across and take her loot before she sinks.
+If you dive over black water, bring a good blade.
+
+SAIL WITH FRIENDS (up to 4 on one ship)
+Everyone needs this same version. The captain picks Sail with friends, then Open my ship, and sends the code. Friends type it in and pick Join their ship.
+If Windows Firewall asks, allow Low Tide. The free PeerJS matchmaker (0.peerjs.com) sees the code and your internet address while you connect, and your friends' computers see your address too.
+
+The game opens in a window on the right half of the screen. F11 switches full screen on and off, F10 puts it back on the right half.
+Esc pauses and gives you the mouse back, so you can click other programs.
