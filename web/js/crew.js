@@ -8,7 +8,7 @@ import { SHIPS, SKIFFS } from './open.js';
 import { HOUSES } from './town.js';
 import { Person } from './people.js';
 import { Gear } from './gear.js';
-const ARMED = Object.keys(ARMS), V3 = T.Vector3, M4 = T.Matrix4, VER = 13, ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', MAX = 4, LOOKS = ['captain', 'gunner', 'mate', 'cook'], turn = (a, b, k) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * k, num = v => Number.isFinite(v) ? v : 0, r3 = v => Math.round(v * 1000) / 1000;
+const ARMED = Object.keys(ARMS), V3 = T.Vector3, M4 = T.Matrix4, VER = 14, ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', MAX = 4, LOOKS = ['captain', 'gunner', 'mate', 'cook'], turn = (a, b, k) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * k, num = v => Number.isFinite(v) ? v : 0, r3 = v => Math.round(v * 1000) / 1000;
 const broker = new URLSearchParams(location.search).get('broker');
 
 /** Another pirate, as you see them. */
@@ -106,7 +106,7 @@ export class Crew {
       case 'arrow': case 'bang': { const q = a[0], v = a[1]; if (![q, v].every(l => Array.isArray(l) && l.length === 3)) return false; const Q = new V3(...q.map(num)), W = new V3(...v.map(num)); if (k === 'arrow') G.arms.fly(Q, W, 0, false); else G.arms.F.boom('shot', ...q.map(num), Math.atan2(W.x, W.z)); return true; }
       case 'fx': if (this.guest && ['shot', 'slam', 'call', 'fin', 'ink', 'bolt', 'mark', 'ring', 'cloud', 'poof', 'parry', 'wakeup', 'erupt', 'raided', 'shell', 'climb', 'reach', 'huh', 'note', 'over', 'won', 'blast'].includes(a[0])) G.arms.F.boom(a[0], num(a[1]), num(a[2]), num(a[3]), num(a[4]), num(a[5]), num(a[6]), clamp(num(a[7]), 0, .4)); return false;
       case 'fire': if (this.host) { const g = O.ship.guns[a[0]]; if (g) { g.aim = clamp(num(a[1]), -.55, .55); g.el = clamp(num(a[2]), -.1, .45); O.fire(O.ship, g); } } return false;
-      case 'ball': O.shot(a); return false; case 'ram': O.ram(a[0] ? O.ghost : O.ship, a[0] ? O.ship : O.ghost, new V3(...a[1])); return false; case 'holes': O.setHoles(a[0]); return false; case 'maps': O.maps = a[0]; O.marks(); return false; case 'spill': O.spill(new V3(...a[0]), a[1]); return false; case 'sunk': O.wentDown(); return false; case 'down': O.shipDown(); return false; case 'strew': if (this.guest) O.strew(String(a[0]).slice(0, 12)); return false; case 'ghostdown': O.ghostDown(!!a[0]); return false;
+      case 'ball': O.shot(a); return false; case 'ram': O.ram(a[0] ? O.ghost : O.ship, a[0] ? O.ship : O.ghost, new V3(...a[1])); return false; case 'holes': O.setHoles(a[0]); return false; case 'maps': O.maps = a[0]; O.marks(); return false; case 'spill': O.spill(new V3(...a[0]), a[1]); return false; case 'sunk': O.wentDown(); return false; case 'down': O.shipDown(); return false; case 'strew': if (this.guest) O.strew(String(a[0]).slice(0, 12), !!a[1], a[2] == null ? undefined : clamp(a[2] | 0, 0, 5)); return false; case 'gdoor': G.more.deck.unseal(); return true; case 'ghostdown': O.ghostDown(!!a[0]); return false;
     } return false;
   }
   holes() { if (this.on && this.host) this.act('holes', this.holeList()); } maps() { if (this.on && this.host) this.act('maps', this.O.maps.map(m => ({ ...m, k: 0 }))); }

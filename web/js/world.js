@@ -17,7 +17,7 @@ const place = (x, y, z, yaw = 0, s = 1, tiltX = 0, tiltZ = 0) => new M4().compos
 const TEX = ['rock_a', 'rock_n', 'timber_a', 'timber_n', 'wood_a', 'wood_n', 'emblem', 'crust_a', 'crust_n', 's_rip', 's_trod', 's_shell', 'g_moss', 'g_turf', 'noise', 'foam', 'mask', 'ocean_d', 'ocean_s', 'caustic', 'reef', 'leaves', 'kelp', 'beast_dog', 'hands_a', 'hands_n'];
 // how many times its own size away a thing is still drawn, where the usual 150 is a waste
 const THIN = { whale: 32, ship_plank_far: 26, ship_plank: 26, ship_iron: 12, ship_spar: 30, lantern: 260, sloop: 60 };
-const JSONS = ['layout', 'height', 'rocks', 'props', 'cave', 'ship', 'brig', 'isle', 'isles', 'sea', 'fish', 'reefs', 'home', 'trees', 'hold', 'weeds', 'arms', 'den', 'wild', 'beasts', 'more', 'town', 'hands'];
+const JSONS = ['layout', 'height', 'rocks', 'props', 'cave', 'ship', 'brig', 'isle', 'isles', 'sea', 'fish', 'reefs', 'home', 'trees', 'hold', 'weeds', 'arms', 'den', 'wild', 'beasts', 'more', 'town', 'hands', 'cabin'];
 export const ANIMALS = ['sardine', 'fusilier', 'neptune', 'parrot', 'knifejaw', 'lion', 'snap', 'trevally', 'cuda', 'grouper', 'tuna', 'moray', 'puffer', 'wrasse', 'anthias', 'chromis', 'clown', 'tang', 'ytang', 'butter', 'angel', 'hammer', 'blacktip', 'whaleshark', 'turtle', 'ray', 'shark', 'whale', 'redcrab', 'hermit', 'urchin', 'starfish']; TEX.push(...ANIMALS.map(n => 'fish_' + n));
 
 /** Things that never move: their place is worked out once and never looked at again. */
@@ -126,7 +126,7 @@ export class World {
   }
 
   unpack() {
-    for (const f of ['rocks', 'props', 'cave', 'ship', 'brig', 'isle', 'sea', 'fish', 'home', 'trees', 'hold', 'weeds', 'arms', 'den', 'wild', 'more', 'town', 'reefs']) for (const [n, d] of Object.entries(f === 'reefs' ? this.A.reefs.geo : this.A[f])) this.geom(n, d);
+    for (const f of ['rocks', 'props', 'cave', 'ship', 'brig', 'isle', 'sea', 'fish', 'home', 'trees', 'hold', 'weeds', 'arms', 'den', 'wild', 'more', 'town', 'cabin', 'reefs']) for (const [n, d] of Object.entries(f === 'reefs' ? this.A.reefs.geo : this.A[f])) this.geom(n, d);
     for (const [n, c] of [['palm0', .55], ['palm1', .6]]) this.tiny(n, c); for (const f of ['rocks', 'props', 'cave', 'ship', 'brig', 'isle', 'sea', 'fish', 'home', 'trees', 'hold', 'weeds', 'arms', 'isles', 'height']) this.A[f] = null; this.reefD = { spots: this.A.reefs.spots, mod: this.A.reefs.mod }; this.A.reefs = null;
   }
   /** The other hulls come in quietly after the game has started, a piece at a time, so nobody waits for a ship they do not own. */

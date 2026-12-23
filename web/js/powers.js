@@ -68,6 +68,11 @@ export class Powers {
       const D = this.G.more.deck.of(h.b); if (D && h.b !== p.ship && this.w.geo[h.b.kind + '_plank']) h.to = new V3(...D.spot(clamp(l.x * .55, -2.4, 2.4), clamp(l.z, -9, 8.5))); }
     this.s.play('swing', .7, 1.5); p.nudge(-.010, .004, 0); this.crew?.act('pw', 'h', ...q.toArray().map(r2)); this.cd.hook = POWERS.hook.cd;
   }
+  /** The boarding line every ship carries: thrown at a rail, it puts you on that deck. Needs no magic hook. */
+  fling(b) {
+    const p = this.p, D = this.G.more.deck.of(b); if (this.h || !D || !this.w.geo[b.kind + '_plank']) return false; this.O.leave(); const l = p.p.clone().applyMatrix4(b.I), s = Math.sign(l.x) || 1; l.z = clamp(l.z, -4.5, 8.5); l.y = DK + 1.5; l.x = s * (b.half(l.z) - .15); const e = this.A.look()[0], q = l.clone().applyMatrix4(b.M);
+    this.h = { q, t: 0, fly: Math.max(.28, q.distanceTo(e) / 95), a: { q, it: { ship: b } }, on: false, still: 0, age: -2, b, l, rail: s, to: new V3(...D.spot(s * 1.7, l.z)) }; { const v = q.clone().sub(e); p.yaw = Math.atan2(-v.x, -v.z); p.pitch = clamp(Math.atan2(v.y, Math.hypot(v.x, v.z)), -.5, .5); } this.s.play('swing', .8, 1.2); p.nudge(-.014, .006, 0); this.crew?.act('pw', 'h', ...q.toArray().map(r2)); return true;
+  }
   /** Lets go. By hand you get a kick upward with it. */
   drop(kick) { const h = this.h, p = this.p; if (!h) return; this.h = null; if (h.on && !h.a.foe && !h.a.loot) { p.floor = false; p.glide = true; if (kick) p.v.y = Math.max(p.v.y, 3) + 1.6; this.s.play('swing', .35, .8); } else p.glide = p.glide || false; }
   /** While the line is tight. Runs inside the walking code, so it is as smooth as walking. True while it has you. */
@@ -130,7 +135,7 @@ export class Powers {
   tick(d) {
     const G = this.G, p = this.p, i = this.i; for (const k in this.cd) this.cd[k] = Math.max(0, this.cd[k] - d); if (G.state !== 'play') { this.h = this.cast = null; this.waveTick(d); this.glow.tick(d); return; }
     const on = p.active && !p.boat && !this.O.craft.pick && !this.O.cabin.pick && !this.O.craft.asleep, k1 = i.take('hook'), k2 = i.take('storm'), k3 = i.take('horn'); if (on) {
-      if (k1 && this.has('hook') && !this.cast) this.throw(); if (k2 && this.has('storm') && !this.cast && !this.h && !p.gun && !p.helm) { if (this.cd.storm <= 0) { this.go('storm', .95); this.s.play('swing', .3, 2); } else this.s.play('step_rock1', .25, 1.8); }
+      if (k1 && !this.has('hook') && !this.h) { const q = this.O.across(); if (q) q.go(); } if (k1 && this.has('hook') && !this.cast) this.throw(); if (k2 && this.has('storm') && !this.cast && !this.h && !p.gun && !p.helm) { if (this.cd.storm <= 0) { this.go('storm', .95); this.s.play('swing', .3, 2); } else this.s.play('step_rock1', .25, 1.8); }
       if (k3 && this.has('horn') && !this.cast && !this.h) { if (this.cd.horn <= 0) this.go('horn', 2.3); else this.hud.say(`The horn is cold. ${Math.ceil(this.cd.horn)} more seconds.`); } }
     const c = this.cast; if (c) { c.t += d; const u = c.t / c.len; if (c.k === 'storm') { if (u < .36 && Math.random() < d * 60) { const q = this.palm(), r = () => (Math.random() - .5) * .5; this.glow.arc(q.clone().add(new V3(r(), r(), r())), q, .07, .55); } if (!c.done && u > .36) { c.done = true; this.cd.storm = POWERS.storm.cd; this.strike(); } } else { if (!c.blew && u > .24) { c.blew = true; this.s.play('horn', 1, .62); this.s.play('groan', .4, .5); } if (u > .24 && u < .80) p.trauma = Math.max(p.trauma, .20); if (!c.done && u > .46) { c.done = true; this.cd.horn = POWERS.horn.cd; if (this.A.guest) this.crew.act('horn'); else G.more.fleet.call(p.p, !!p.ship || !!p.swim); } } if (u >= 1) this.cast = null; }
     // the blade warms up while you hold it back

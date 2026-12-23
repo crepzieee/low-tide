@@ -27,6 +27,7 @@ class Loot {
 export class Game {
   constructor(world, player, hud, snd, input) { Object.assign(this, { w: world, p: player, hud, s: snd, i: input, state: 'title', t: 0, day: 1, bank: 0, bag: [], loot: [], said: {}, hold: 0, rush: 1, gullT: 5, anims: [], best: 0 }); player.onBubble = c => { const a = player.yaw; this.sail.fx.add(c.x - Math.sin(a) * .5 + (Math.random() - .5) * .3, c.y - .22, c.z - Math.cos(a) * .5 + (Math.random() - .5) * .3, (Math.random() - .5) * .3, .9 + Math.random() * .5, (Math.random() - .5) * .3, 2.6, .03 + Math.random() * .05, .10 + Math.random() * .08, 4, 0, .9); }; player.onDeep = () => this.say('deep', 'That is as deep as you can swim.'); this.table = world.camp.clone().add(new V3(0, .6, -4.2)); this.fire = world.camp; this.cargo = { gold: 0, n: 0 }; this.log = new Log(this); this.tale = new Tale(this); this.place(); this.sail = new Open(this); this.tale.build(); this.gulls = []; for (let i = 0; i < 9; i++) this.gulls.push(world.mesh('gull', new M4(), { cast: false })); }
 
+  get kinds() { return K; }
   add(kind, m, indoor = 0, id = this.loot.length) { const l = new Loot(this.w, kind, m, indoor); l.id = id; this.loot.push(l); return l; }
   place() {
     const w = this.w, S = w.shipM, c = w.cavePos, g = (x, z) => w.ground(x, z), L = w.L, inS = (x, y, z, yaw, s, tx) => S.clone().multiply(at(x, y, z, yaw, s, tx)), drop = (x, y, z) => w.col.drop(new V3(x, y, z));

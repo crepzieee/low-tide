@@ -23,7 +23,8 @@ A first-person, open-world pirate game for Windows. Sail between 34 islands, rob
 | ![At the wheel](pictures/wheel.jpg) | ![The drowned commodore](pictures/drowned-commodore.jpg) |
 | ![Guards in the navy fort](pictures/fort-guards.jpg) | ![A sword that throws fire](pictures/fire-sword.jpg) |
 | ![Sea monster bones on the home beach](pictures/leviathan.jpg) | ![The Keelhauled Rat](pictures/tavern.jpg) |
-| ![The Devil](pictures/the-devil.jpg) | |
+| ![The Devil](pictures/the-devil.jpg) | ![Captains of the drowned ships](pictures/drowned-captains.jpg) |
+| ![The cabin under the wheel](pictures/cabin.jpg) | |
 
 ## How it is built
 

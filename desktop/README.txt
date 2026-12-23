@@ -1,4 +1,4 @@
-LOW TIDE 1.4
+LOW TIDE 1.5
 
 Unzip the whole folder, then double-click "Low Tide.exe".
 Windows may say it does not know this app, because it is not signed by a company. Click "More info", then "Run anyway".
@@ -30,6 +30,11 @@ ENEMIES
 Two quick cuts stagger a skeleton. After that he swings straight through, so guard. Red ones burn, blue ones slow you, green ones poison. A powder monkey carries a keg: shoot him before he reaches you.
 A skull in the clouds hangs over an island under siege. Three waves, then the hoard is yours. If a mountain shakes, stay out of the red circles.
 Four more bosses wait on their islands. The Devil is on Devil's Thumb. Leave him for last.
+
+NEW IN 1.5
+Every ship you own has a proper cabin under the wheel, behind two doors that open with E. Inside: your bed, the crew's bunks, a mess table where your crew sit, drink and talk, and your chest. Put treasure in the chest when the sack gets heavy. It stays yours if you die, and even if the ship sinks. Pell sells it for you once you are docked at home.
+The green ships now come alongside. Press E (or V) within reach to throw the hook and swing across. Chests lie all over their decks, each ship has its own captain with his own tricks, and the best of the gold is sealed in his cabin until you put him down.
+Both players in an online game need 1.5.
 
 NEW IN 1.4
 - New hands. Real fingers with three joints, nails, veins and creases, and proper sleeves: a wool coat with a braided cuff, or a rolled
