@@ -1,12 +1,12 @@
 // What is on you: the bar of eight at the bottom, the bag behind it, your clothes, and the man at home who buys what you bring back.
 import * as T from 'three';
 import { DAY } from './world.js';
-import { ARMS, AMMO } from './arms.js';
+import { ARMS, KIT } from './arms.js';
 import { MATS, CARRY } from './build.js';
 import { SACKS } from './open.js';
 import { Person } from './people.js';
 /** Order of the little pictures in a/icons.webp, eight to a row. */
-const PICS = ['rust', 'cutlass', 'sabre', 'axe', 'bow', 'pistol', 'blunder', 'musket', 'trident', 'tide', 'food', 'lamp', 'sextant', 'coins', 'goblet', 'ingots', 'idol', 'pearl', 'crown', 'chest', 'sack', 'ball', 'arrow', 's', 'hat', 'band', 'mango', 'w', 'chart', 'f', 'hand', 'none', 'scimitar', 'rapier', 'great', 'frost', 'venom', 'ember'], ROWS = 5;
+const PICS = ['rust', 'cutlass', 'sabre', 'axe', 'bow', 'pistol', 'blunder', 'musket', 'trident', 'tide', 'food', 'lamp', 'sextant', 'coins', 'goblet', 'ingots', 'idol', 'pearl', 'crown', 'chest', 'sack', 'ball', 'arrow', 's', 'hat', 'band', 'mango', 'w', 'chart', 'f', 'hand', 'none', 'scimitar', 'rapier', 'great', 'frost', 'venom', 'ember', 'none', 'none', 'katana', 'anchor', 'harpoon', 'knife', 'pot', 'cross', 'double', 'duck', 'nock', 'mortar', 'bomb', 'plate', 'strap', 'stone', 'boots', 'flask'], ROWS = 8;
 /** price, name, words, whose body, colour of the coat (or 0), 1 gold trim 2 plain 3 striped 4 haunted */
 export const FITS = {
   captain: [0, "Captain's red coat", 'What you washed ashore in. Still turns heads.', 'captain', 0, 0],
@@ -27,10 +27,10 @@ const figure = (k, c = '') => { const i = FK.indexOf(k), e = el('i', 'fig ' + c)
 export function dress(p, k) { const F = FITS[k] || FITS.captain; if (p.outfit) return p.outfit(k, F[4], F[5]); p.set('uCoat', new T.Vector4(...(F[4] || [0, 0, 0]), F[5])); p.set('uGhost', F[5] === 4 ? .45 : 0); }
 
 export class Gear {
-  constructor(game) { Object.assign(this, { G: game, A: game.arms, O: game.sail, hud: game.hud, bar: Array(8).fill(''), own: ['captain'], on: 'captain', worn: false }); game.gear = this; this.slots = [...Array(8)].map((_, i) => { const b = el('button', 'slot'), n = el('span', 'n', i + 1), c = el('span', 'c'); b.type = 'button'; b.append(n, el('i'), c); b.addEventListener('pointerdown', e => { e.preventDefault(); this.G.i.hits['n' + (i + 1)] = 1; }); this.hud.n.bar8.append(b); return { b, c, k: null }; }); }
+  constructor(game) { Object.assign(this, { G: game, A: game.arms, O: game.sail, hud: game.hud, bar: Array(8).fill(''), own: ['captain'], kit: new Set(), on: 'captain', worn: false }); game.gear = this; this.slots = [...Array(8)].map((_, i) => { const b = el('button', 'slot'), n = el('span', 'n', i + 1), c = el('span', 'c'); b.type = 'button'; b.append(n, el('i'), c); b.addEventListener('pointerdown', e => { e.preventDefault(); this.G.i.hits['n' + (i + 1)] = 1; }); this.hud.n.bar8.append(b); return { b, c, k: null }; }); }
   // ---- the bar ----
-  load(s) { const h = this.A.have, ok = k => k && (h.includes(k) || TOOLS[k]); this.bar = Array(8).fill(''); if (Array.isArray(s?.bar)) s.bar.slice(0, 8).forEach((k, i) => { if (ok(k) && !this.bar.includes(k)) this.bar[i] = k; }); else { h.slice(0, 5).forEach((k, i) => { this.bar[i] = k; }); this.bar[5] = 'food'; this.bar[6] = 'lamp'; this.bar[7] = 'chart'; } if (!this.bar.some(k => ARMS[k])) this.put(this.A.held); this.own = ['captain', ...(s?.fits || []).filter(k => FITS[k] && k !== 'captain')]; this.worn = !!s?.fit; this.wear(this.own.includes(s?.fit) ? s.fit : 'captain', true); }
-  dump() { return { bar: [...this.bar], fits: [...this.own], fit: this.worn ? this.on : '' }; }
+  load(s) { this.kit = new Set((s?.kit || []).filter(k => KIT[k])); const h = this.A.have, ok = k => k && (h.includes(k) || TOOLS[k]); this.bar = Array(8).fill(''); if (Array.isArray(s?.bar)) s.bar.slice(0, 8).forEach((k, i) => { if (ok(k) && !this.bar.includes(k)) this.bar[i] = k; }); else { h.slice(0, 5).forEach((k, i) => { this.bar[i] = k; }); this.bar[5] = 'food'; this.bar[6] = 'lamp'; this.bar[7] = 'chart'; } if (!this.bar.some(k => ARMS[k])) this.put(this.A.held); this.own = ['captain', ...(s?.fits || []).filter(k => FITS[k] && k !== 'captain')]; this.worn = !!s?.fit; this.wear(this.own.includes(s?.fit) ? s.fit : 'captain', true); }
+  dump() { return { kit: [...this.kit], bar: [...this.bar], fits: [...this.own], fit: this.worn ? this.on : '' }; }
   /** A new weapon takes the first free place, if there is one. */
   put(k) { if (this.bar.includes(k)) return; const i = this.bar.indexOf(''); if (i >= 0) this.bar[i] = k; }
   /** Puts `k` at place `i`. Whatever was there goes where `k` came from. */
@@ -39,7 +39,7 @@ export class Gear {
   keys(i) {
     for (let n = 0; n < 8; n++) if (i.take('n' + (n + 1))) { const k = this.bar[n]; if (!k) this.G.say('empty', this.G.i.touch ? 'Nothing there yet. Open your bag to fill the bar.' : 'Nothing there yet. Tab opens your bag, drag things onto the bar.'); else if (ARMS[k]) { if (this.A.free) this.A.pick(k); } else if (k === 'food') this.O.craft.larder.eat(); else i.hits[k] = 1; }
   }
-  count(k) { const A = this.A, a = ARMS[k]; return k === 'food' ? this.O.craft.mats.r : a?.ammo ? A.ammo[a.ammo] + (A.full[k] ? 1 : 0) : ''; }
+  count(k) { const A = this.A, a = ARMS[k]; return k === 'food' ? this.O.craft.mats.r : a?.ammo ? A.ammo[a.ammo] + (A.full[k] ? A.left[k] || 1 : 0) : ''; }
   /** Every frame, but the page only changes when something did. */
   show() { const A = this.A, L = this.G.p.lampOn; this.slots.forEach((s, i) => { const k = this.bar[i], n = String(k ? this.count(k) : ''), on = !!k && (k === A.held && A.out || k === 'lamp' && L); if (s.k !== k) { s.k = k; s.b.replaceChild(k ? icon(k) : el('i'), s.b.children[1]); s.b.classList.toggle('void', !k); } if (s.t !== n) { s.t = n; s.c.textContent = n; s.b.classList.toggle('out', n === '0'); } if (s.on !== on) { s.on = on; s.b.classList.toggle('on', on); } }); }
   // ---- clothes ----
@@ -54,7 +54,7 @@ export class Gear {
   spare(k) { return SPARE[k] ?? Math.round(ARMS[k].price * .4); }
   paid(n) { this.G.bank += n; this.G.s.play('deposit', .7); this.G.save(); }
   sellLoot(l) { const G = this.G, n = l.reduce((a, q) => a + this.worth(q), 0); G.bag = G.bag.filter(q => !l.includes(q)); G.p.kg = G.weight(); G.crew?.act('gold', n); G.log.add('sold', n); this.paid(n); }
-  sellArm(k) { const A = this.A; A.have = A.have.filter(n => n !== k); this.bar = this.bar.map(n => n === k ? '' : n); if (A.full[k]) { A.full[k] = false; A.ammo.ball = Math.min(AMMO.ball[3], A.ammo.ball + 1); } if (A.held === k) { A.held = this.blades[0]; A.draw(); } if (!this.bar.some(n => ARMS[n])) this.put(A.held); this.paid(this.spare(k)); }
+  sellArm(k) { const A = this.A; A.have = A.have.filter(n => n !== k); this.bar = this.bar.map(n => n === k ? '' : n); if (A.full[k]) { A.full[k] = false; const m = ARMS[k].ammo; A.ammo[m] = Math.min(A.top(m), A.ammo[m] + 1); } if (A.held === k) { A.held = this.blades[0]; A.draw(); } if (!this.bar.some(n => ARMS[n])) this.put(A.held); this.paid(this.spare(k)); }
   groups() { const m = new Map(); for (const l of this.G.bag) { const k = `${l.name}|${this.worth(l)}`; if (!m.has(k)) m.set(k, []); m.get(k).push(l); } return [...m.values()]; }
   /** Pell's counter. */
   trade(page = 'sell') {

@@ -23,9 +23,13 @@ export const MOVES = {
   heavy: { len: .74, hit: [.12, .40], side: 1, chain: .72, big: true, keys: [[.10, .42, .06, -.36, .72, .60, -.30], [.19, .20, -.05, -.64, .16, .30, -.94], [.28, -.12, -.20, -.64, -.74, -.04, -.66], [.40, -.34, -.32, -.44, -.96, -.30, .10], [.62, -.34, -.35, -.40, -.88, -.28, .30]], kick: [-.018, .030, .036] },
   jab: { len: .56, hit: [.26, .46], side: 0, chain: .60, thrust: true, keys: [[.20, .30, -.17, -.24, -.10, .16, -.98], [.36, .10, -.13, -.86, -.03, .07, -1], [.50, .11, -.14, -.84, -.03, .06, -1]], kick: [.010, 0, .004] },
   chop: { len: .62, hit: [.40, .46], side: 0, chain: 1, big: true, keys: [[.26, .30, .02, -.36, .86, .46, .10], [.36, .24, -.04, -.50, .62, .28, -.70], [.44, .10, -.12, -.58, -.10, .02, -1], [.60, .10, -.12, -.57, -.08, .05, -1]], kick: [-.012, 0, .004] },
-  raise: { len: .30, keys: [[1, .43, .08, -.30, .78, .58, .20]] },
+  // over the shoulder and away
+  toss: { len: .40, hit: null, side: 0, chain: .80, keys: [[.24, .30, .10, -.27, .10, .86, .50], [.40, .11, .01, -.66, -.06, .34, -.94], [.58, .05, -.13, -.60, -.12, -.20, -.97]], kick: [-.010, .004, 0] },
+  hoist: { len: .26, stay: true, keys: [[1, .31, .035, -.17, -.05, .10, -1]] },
+  hurl: { len: .52, side: 0, chain: 1, keys: [[.16, .32, .045, -.12, -.05, .11, -1], [.32, .12, .02, -.72, -.03, .04, -1], [.55, .06, -.14, -.62, -.06, -.16, -1]], kick: [-.02, 0, .01] },
+  raise: { len: .30, stay: true, keys: [[1, .43, .08, -.30, .78, .58, .20]] },
 };
-const HARD = { axe: 1.30, trident: 1.05, tide: .92, cutlass: 1, rust: 1.04, sabre: .90 };
+const HARD = { axe: 1.30, trident: 1.05, tide: .92, cutlass: 1, rust: 1.04, sabre: .90, katana: .80, anchor: 1.42, harpoon: .96 };
 
 /** How far the handle leans from square across the hand, and how thick it is, by kind of weapon. */
 const BAR = { blade: [.0165, .30], axe: [.0175, .22], thrust: [.0165, .24], bow: [.020, .16], pistol: [.019, .12], long: [.021, .10], haft: [.0175, .22], fore: [.026, .10], spoke: [.021, .20], sack: [.013, .05] };
@@ -48,7 +52,7 @@ export class Hands extends ArmRig {
   shove(x, y, z) { this.kv.x += x; this.kv.y += y; this.kv.z += z; }
   /** Position and blade direction at u, through the keys with rounded corners. */
   sampleMove(u, rest) {
-    const K = this.mv.keys, L = [[0, ...this.from], ...K, ...(this.mvn === 'raise' ? [] : [[1, ...rest]])]; let i = 1; while (i < L.length - 1 && L[i][0] < u) i++; const a = L[i - 1], b = L[i], p = L[i - 2] || a, q = L[i + 1] || b, h = b[0] - a[0] || 1, t = clamp((u - a[0]) / h, 0, 1), t2 = t * t, t3 = t2 * t, r = []; const last = i === L.length - 1;
+    const K = this.mv.keys, L = [[0, ...this.from], ...K, ...(this.mv.stay ? [] : [[1, ...rest]])]; let i = 1; while (i < L.length - 1 && L[i][0] < u) i++; const a = L[i - 1], b = L[i], p = L[i - 2] || a, q = L[i + 1] || b, h = b[0] - a[0] || 1, t = clamp((u - a[0]) / h, 0, 1), t2 = t * t, t3 = t2 * t, r = []; const last = i === L.length - 1;
     for (let k = 1; k < 7; k++) { const m0 = i < 2 ? 0 : (b[k] - p[k]) / (b[0] - p[0]) * h, m1 = last ? 0 : (q[k] - a[k]) / (q[0] - a[0]) * h; r.push((2 * t3 - 3 * t2 + 1) * a[k] + (t3 - 2 * t2 + t) * m0 + (-2 * t3 + 3 * t2) * b[k] + (t3 - t2) * m1); } return r;
   }
   /** Where a gun's lock sits, forward of the hand that holds it. */
@@ -65,7 +69,7 @@ export class Hands extends ArmRig {
   frame(d, o) {
     const g = this.g, c = this.cam, e = r => 1 - Math.exp(-r * d), K = o.kind; if (!this.ga) this.home(this.zoom = Math.tan(c.fov * Math.PI / 360) / Math.tan(LENS * Math.PI / 360)); g.visible = o.k > .01; if (!g.visible) { this.hist = []; this.tm.visible = false; return; } this.time = (this.time || 0) + d;
     // hit-stop: the blade bites, shivers, then carries on
-    let step = d; if (this.stop > 0) { this.stop -= d; step = d * .04; } if (this.mv) { this.u = Math.min(this.u + step / this.len, 1); if (this.u >= 1 && this.mvn !== 'raise') { this.mv = null; } }
+    let step = d; if (this.stop > 0) { this.stop -= d; step = d * .04; } if (this.mv) { this.u = Math.min(this.u + step / this.len, 1); if (this.u >= 1 && !this.mv.stay) { this.mv = null; } }
     this.kv.multiplyScalar(Math.exp(-11 * d)); this.kv.addScaledVector(this.kick, -130 * d); this.kick.addScaledVector(this.kv, d); const kick = this.kick, L = this.lag; L[0] = lerp(L[0], clamp(o.sway[0] * 2.4, -.12, .12), e(12)); L[1] = lerp(L[1], clamp(o.sway[1] * 2.0, -.10, .10), e(12)); const t = this.time, w = o.walk, bx = Math.cos(o.bob) * .011 * w, by = -Math.abs(Math.sin(o.bob)) * .016 * w + Math.sin(t * 1.5) * .0035, sh = this.stop > 0 ? Math.sin(t * 160) * .006 : 0, sq = clamp(c.aspect / 1.5, .62, 1), dn = (1 - smooth(0, 1, o.k)) * -.55;
     let grip = 0, P, B, X = null, LP = null, LX = null, LZ = null, lf = .2, rf = 1; const drop = (p, a = 1) => [p[0] * sq * .84 + bx * a - L[0] * .35 + kick.x + sh, p[1] * .74 + by * a + L[1] * .4 + dn + kick.y, p[2] * 1.06 + kick.z];
     if (K === 'blade' || K === 'axe' || K === 'thrust') {
@@ -78,7 +82,7 @@ export class Hands extends ArmRig {
       const a = o.aim, ld = o.load, rec = o.rec || 0; P = drop([lerp(.21, .085, a), lerp(-.20, -.128, a) - ld * .07 + rec * .055, lerp(-.50, -.47, a) + rec * .10], 1 - a * .7); B = new V3(lerp(-.10, -.012, a) - ld * .45 - L[0], lerp(.06, .012, a) + rec * .75 + ld * .75 + L[1] * .6, -1).normalize(); this.gun = B; if (ld > .02) { const m = Math.sin(t * 13) * .03, h = new V3(...P).addScaledVector(B, .30 + m); LP = [h.x - .03, h.y + .05 + m, h.z]; LX = [.7, -.35, -.4]; LZ = new V3(-.3, .3, -1); lf = .9; } else { LP = drop([-.30, -.40, -.36], 1.4); LX = [.25, .3, -1]; LZ = new V3(.35, 1, .1); lf = .5; }
     } else if (K === 'long') {
       const a = o.aim, ld = o.load, rec = o.rec || 0; P = drop([lerp(.16, .055, a), lerp(-.205, -.135, a) - ld * .05 + rec * .05, lerp(-.30, -.24, a) + rec * .13], 1 - a * .7); B = new V3(lerp(-.16, -.02, a) - ld * .40 - L[0], lerp(.07, .012, a) + rec * .42 + ld * .52 + L[1] * .6, -1).normalize(); this.gun = B; this.gripAt = o.grip; const m = ld > .02 ? Math.sin(t * 9) * .07 : 0, h = new V3(...P).addScaledVector(B, .33 + ld * .16 + m); LP = [h.x - .010, h.y - .022 + ld * .07, h.z]; LX = [.55, .35, -.75]; LZ = new V3(-.15, .1, -1); lf = .82;
-    } else { P = drop([.32, -.62, -.30]); B = new V3(0, 1, 0); LP = drop([-.32, -.62, -.30]); }
+    } else { P = drop([.32, -.62, -.30]); B = new V3(0, 1, 0); LP = drop([-.32, -.62, -.30]); LX = [.25, .3, -1]; LZ = new V3(.35, 1, .1); }
     // a sack of gold swings from the left hand
     if (o.sack > .01 && !(K === 'axe' || K === 'thrust' || K === 'bow' || K === 'long') && !(this.mv?.big) && o.load < .02) { const s = smooth(0, 1, o.sack), q = drop([-.31 + Math.sin(o.bob * .5) * .012 * w, -.255 - .3 * (1 - s) + Math.sin(o.bob) * .010 * w, -.50], 1.2); LP = LP.map((v, i) => lerp(v, q[i], s)); LX = [.30, -.28, -1]; LZ = new V3(-.20, .30, .1).lerp(new V3(1, .10, .25), s); lf = 1; this.sackAt = [...LP]; } else this.sackAt = null;
     // something is leaving through the left hand

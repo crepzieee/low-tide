@@ -1,0 +1,17 @@
+"""Little pictures only: the things Hagan sells to wear. Never loaded by the game itself. usage: gen_kit.py <blend dir>"""
+import sys, os
+src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gen_steel.py')).read(); exec(src[:src.index('# ---- katana')])
+SE = lambda a, n=.7: (math.copysign(abs(math.cos(a)) ** n, math.cos(a)), math.copysign(abs(math.sin(a)) ** n, math.sin(a)))
+b = M(); P = [(0, .15, .10), (.08, .165, .115), (.2, .185, .135), (.32, .20, .15), (.40, .185, .135), (.46, .14, .10), (.50, .10, .07)]; b.loft('steel', [[(SE(g)[0] * w, y, SE(g)[1] * d + (.03 * math.cos(g - pi / 2) ** 8 if math.sin(g) > 0 else 0)) for g in circ(28)] for y, w, d in P], [[C4((.62, .63, .66))] * 28] * 7)
+for y, w, d in (P[0], P[-1]): b.tube('gilt', [(SE(g)[0] * w * 1.02, y, SE(g)[1] * d * 1.05 + (.03 * math.cos(g - pi / 2) ** 8 if math.sin(g) > 0 else 0)) for g in np.linspace(0, 2 * pi, 40)], .010, 6, [BR] * 40)
+for s in (-1, 1): b.tube('wrap', [(s * .12, .44, .10), (s * .125, .55, .04), (s * .12, .48, -.09)], .022, 6, [C4((.20, .09, .04))] * 3)
+b.done('k_plate')
+b = M(); A = [(.24 * math.cos(a), .30 * math.sin(a) , .05 * math.sin(a * 2)) for a in np.linspace(0, 2 * pi, 40)]; b.tube('wrap', A, .026, 8, [C4((.22, .10, .045))] * 40)
+for a in np.linspace(.35, 2.8, 8): x, y = .24 * math.cos(a), .30 * math.sin(a); b.tube('haft', [(x, y + .035, .045), (x, y - .055, .045)], .022, 10, [C4((.45, .26, .12))] * 2); b.tube('gilt', [(x, y + .045, .045), (x, y + .032, .045)], .0235, 10, [BR] * 2)
+b.done('k_strap')
+b = M(); v = [(x * .17, y * .045, z * .06) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]; b.add('iron', v, [[0, 1, 3, 2], [4, 6, 7, 5], [0, 4, 5, 1], [2, 3, 7, 6], [0, 2, 6, 4], [1, 5, 7, 3]], [(0, 0)] * 8, [C4((.32, .36, .40))] * 8, False); b.tube('wrap', [(-.17, -.0, 0), (-.05, 0, 0)], [.075, .078], 4, [C4((.26, .11, .05))] * 2); b.done('k_stone')
+b = M()
+for s in (-1, 1): b.loft('wrap', [[(s * .09 + math.cos(g) * w, y, z + math.sin(g) * d) for g in circ(16)] for y, w, d, z in ((0, .045, .125, .06), (.02, .052, .135, .06), (.06, .050, .115, .045), (.10, .044, .070, .01), (.16, .045, .052, -.01), (.30, .056, .062, -.012), (.40, .062, .068, -.012), (.40, .055, .060, -.012), (.34, .05, .055, -.012))], [[C4((.16, .075, .035) if y < .33 else (.35, .18, .08))] * 16 for y in (0, .02, .06, .1, .16, .3, .4, .4, .34)]); ring(b, 'gilt', (s * .09, .16, .05), .016, .005, 'z', 12, 5)
+b.done('k_boots')
+b = M(); b.loft('gilt', [[(math.cos(g) * w, y, math.sin(g) * w * .55) for g in circ(18)] for y, w in ((0, .001), (0, .07), (.02, .085), (.16, .088), (.20, .07), (.22, .025), (.26, .022), (.26, .028), (.30, .028), (.305, .001))], [[C4((.85, .87, .92))] * 18] * 10); b.loft('wrap', [[(math.cos(g) * w, y, math.sin(g) * w * .56) for g in circ(18)] for y, w in ((.025, .086), (.03, .090), (.13, .092), (.135, .088))], [[C4((.28, .035, .025))] * 18] * 4); b.done('k_flask')
+bl.save(sys.argv[1] + '/kit.blend')

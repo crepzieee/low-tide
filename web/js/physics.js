@@ -30,7 +30,7 @@ export class Colliders {
 
   /** Highest walkable thing between the feet minus `down` and plus `up`. */
   floor(p, up, down) {
-    const g = this.w.ground(p.x, p.z); let y = g, surf = 'sand', n = UP, it = null, o = new V3();
+    const g = this.w.ground(p.x, p.z); let y = g, surf = 'sand', n = UP, it = null, o = new V3(); const F = this.ice?.(p); if (F != null && F > y && F < p.y + up + .3) { y = F; surf = 'rock'; }
     for (const [x, z] of [[0, 0], [.16, 0], [-.16, 0], [0, .16], [0, -.16]]) { o.set(p.x + x, p.y + up, p.z + z); const h = this.cast(o, DOWN, up + down); if (h && h.n.y > .55 && h.p.y > y) { y = h.p.y; surf = h.surf; n = h.n; it = h.it; } } return { y, surf, n, it };
   }
   headroom(p, h) { return this.cast(new V3(p.x, p.y + .9, p.z), UP, h) ; }

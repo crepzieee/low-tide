@@ -1,4 +1,4 @@
-LOW TIDE 1.5
+LOW TIDE 1.6
 
 Unzip the whole folder, then double-click "Low Tide.exe".
 Windows may say it does not know this app, because it is not signed by a company. Click "More info", then "Run anyway".
@@ -16,7 +16,8 @@ FIGHTING
 Left click swings. Click again during a swing to chain three cuts. Hold it down and let go for one heavy blow.
 Right click guards with a blade and aims with a bow or a gun. A guard stops most blows from the front, but not lead.
 Bow: hold left click to draw, let go to loose. Arrows stay where they hit: walk over one or press E to pull it out. Enemies drop theirs when they fall. Guns load by themselves after each shot, and not under water.
-Number keys 1 to 8 use what is on the bar at the bottom. Q and the mouse wheel change weapon, X puts it away.
+Number keys 1 to 8 use what is on the bar at the bottom. The mouse wheel changes weapon, X puts it away.
+Q casts your spell. Hold Q to choose another one: point with the mouse and let go.
 Tab opens your bag: weapons, treasure, supplies and clothes. Drag things onto the bar.
 
 GOLD
@@ -30,6 +31,15 @@ ENEMIES
 Two quick cuts stagger a skeleton. After that he swings straight through, so guard. Red ones burn, blue ones slow you, green ones poison. A powder monkey carries a keg: shoot him before he reaches you.
 A skull in the clouds hangs over an island under siege. Three waves, then the hoard is yours. If a mountain shakes, stay out of the red circles.
 Four more bosses wait on their islands. The Devil is on Devil's Thumb. Leave him for last.
+
+NEW IN 1.6
+Magic. Old Fathom lives in the crooked tower on the hill above your camp, and he sells spells. The first one is free. There are fifteen:
+freeze a man solid and break him, walk on the sea, breathe fire, blow a crew off its deck, step through the air onto a roof, lift a crowd and drop it, slow the world down, turn somebody into a crab, and more.
+Four of them are not for sale: a falling star, the arms of Old Patience, a hole in the world and one that drinks blood. Only the big bosses carry those, and they do not always leave them behind.
+The blue bar is salt. Spells use it and it comes back by itself. Fathom also sells stronger versions and room for more salt.
+Ten new weapons at Hagan's: a Nagasaki blade, an anchor, a harpoon on a line, throwing knives, fire pots, a crossbow, twin barrels, a duckfoot, a seven-barrel volley gun and a hand mortar. And things to wear: a breastplate, a bandolier, a whetstone, runner's boots, a rum flask.
+Fixed: friends in an online game now see each other's hook and lightning, and can call the ghost ship.
+Both players in an online game need 1.6.
 
 NEW IN 1.5
 Every ship you own has a proper cabin under the wheel, behind two doors that open with E. Inside: your bed, the crew's bunks, a mess table where your crew sit, drink and talk, and your chest. Put treasure in the chest when the sack gets heavy. It stays yours if you die, and even if the ship sinks. Pell sells it for you once you are docked at home.

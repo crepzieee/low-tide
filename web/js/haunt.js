@@ -5,6 +5,7 @@ import { clamp } from './world.js';
 import { PLOTS, ARENAS, BONES } from './isles.js';
 import { DENS } from './den.js';
 import { Person } from './people.js';
+import { Fathom } from './fathom.js';
 const V3 = T.Vector3, M4 = T.Matrix4, at = (x, y, z, yaw = 0, s = 1) => new M4().makeTranslation(x, y, z).multiply(new M4().makeRotationY(yaw)).multiply(new M4().makeScale(s, s, s));
 const LAMPS = [[0, 6.0, -11.7], [.25, 6.4, -3.8], [-.2, 6.4, 4], [.1, 6.4, 11.8], [0, 3.6, -22.6]], HALL = [[0, 2.7, 3.3], [0, 2.7, .2], [0, 2.8, -3.0], [2.15, 1.9, 5.65], [-2.15, 1.9, 5.65], [0, 3.1, 8.8]];
 /** who, tint, seat or place, the way they face, what they do, what they say */
@@ -34,7 +35,8 @@ export class Haunt {
     w.mesh('strings', at(c.x, c.y, c.z), { solid: false }); for (const [x, z] of [[-5.2, -8.2], [5.4, -7.6], [11.2, 3.4], [4.2, 10.4], [-7.4, 9.0], [-12.6, 1.4]]) w.col.pole(c.x + x, g(c.x + x, c.z + z), c.z + z, .13, 4); for (const [x, z] of [[0, -8], [8.3, -2], [-1.6, 9.7], [-10, 5]]) w.light(c.x + x, c.y + 3.6, c.z + z, [1, .62, .30], 2.8);
     // ---- the board ----
     { const [x, z, a] = [-11.6, 187.4, .95], y = g(x, z); this.bd = { x, y, z, a }; w.mesh('board', at(x, y, z, a), { solid: true }); this.post = this.pic(new T.PlaneGeometry(2.3, 1.45), 1024, 645, at(x, y + 1.62, z, a).multiply(at(0, 0, .035))); this.lv = -1; }
-    const N = { board: 110, strings: 190, tavern: 420, levi: 900 }; for (const e of w.culls) if (N[e[0].name]) e[1] = N[e[0].name]; for (const q of this.stakes) for (const e of w.culls) if (e[0] === q.o) e[1] = 60;
+    this.wiz = new Fathom(O, this);
+    const N = { wtower: 700, wbench: 90, wcaul: 90, wcandle: 60, wbook: 60, board: 110, strings: 190, tavern: 420, levi: 900 }; for (const e of w.culls) if (N[e[0].name]) e[1] = N[e[0].name]; for (const q of this.stakes) for (const e of w.culls) if (e[0] === q.o) e[1] = 60;
   }
   pic(geo, W, H, M) { const w = this.w, c = document.createElement('canvas'); c.width = W; c.height = H; const t = new T.CanvasTexture(c); t.anisotropy = 4; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; const o = new T.Mesh(geo, w.mk(V_SIGN, F_SIGN, { tPic: t }, { side: T.DoubleSide })); o.matrixAutoUpdate = false; o.matrix.copy(M); w.scene.add(o); w.culls.push([o, 90]); return { c, t, o, x: c.getContext('2d') }; }
   letter() { const { x, t, c } = this.sign, W = c.width, H = c.height; const go = () => { x.clearRect(0, 0, W, H); x.fillStyle = '#3a2415'; x.beginPath(); x.moveTo(14, 26); x.lineTo(W - 22, 10); x.lineTo(W - 8, H - 22); x.lineTo(20, H - 8); x.fill(); x.strokeStyle = 'rgba(0,0,0,.35)'; x.lineWidth = 3; for (const y of [.36, .66]) { x.beginPath(); x.moveTo(16, H * y); x.lineTo(W - 14, H * (y - .04)); x.stroke(); } x.font = '112px FellSC, Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#1a0d06'; x.fillText('The Keelhauled Rat', W / 2 + 4, H / 2 + 7, W - 90); x.fillStyle = '#e8c98a'; x.fillText('The Keelhauled Rat', W / 2, H / 2 + 2, W - 90); t.needsUpdate = true; }; go(); document.fonts?.load?.('40px FellSC').then(go).catch(() => {}); }
@@ -57,7 +59,7 @@ export class Haunt {
     const p = this.p.p; if (Math.hypot(p.x - this.bones.x, p.z - this.bones.z) > 60) return null; const s = this.G.tale.s; for (const q of this.stakes) if (Math.hypot(p.x - q.x, p.z - q.z) < 1.5) return { txt: q.on(s) ? q.n : 'An empty stake', sub: q.on(s) ? `Beaten on ${q.isle}. This used to be theirs.` : `Kept for ${q.n}, of ${q.isle}.` }; void use; void E; return null;
   }
   tick(d) {
-    const G = this.G, c = this.p.cam.position, D = Math.hypot(c.x - this.hall.x, c.z - this.hall.z), raid = G.more?.home?.hot; this.s.bed('jig', G.state === 'title' || raid || this.w.uw || D > 62 ? 0 : clamp(1 - D / 62, 0, 1) ** 2 * (D < 7 ? .42 : .34)); this.cheer = Math.max(0, (this.cheer || 0) - d); this.t = (this.t || 0) - d; if (D > 260) return;
+    this.wiz.tick(d); const G = this.G, c = this.p.cam.position, D = Math.hypot(c.x - this.hall.x, c.z - this.hall.z), raid = G.more?.home?.hot; this.s.bed('jig', G.state === 'title' || raid || this.w.uw || D > 62 ? 0 : clamp(1 - D / 62, 0, 1) ** 2 * (D < 7 ? .42 : .34)); this.cheer = Math.max(0, (this.cheer || 0) - d); this.t = (this.t || 0) - d; if (D > 260) return;
     if (this.t < 0) { this.t = 1; const s = G.tale.s, L = G.more?.law, lv = L?.level | 0, no = L?.nem?.dead ? -1 : L?.nem?.n | 0; for (const q of this.stakes) if (q.o) q.o.visible = !!q.on(s); if (lv !== this.lv || no !== this.no) { this.lv = lv; this.no = no; this.poster(lv, no); } }
     for (const q of this.l) if (q.sit) { q.act0 ??= q.act; q.act = this.cheer ? 'laugh' : q.act0; } if (Math.random() < d * 3) { const v = this.pipe; this.O.fx.add(v.x, v.y, v.z, .3 + Math.random() * .3, .9, .2, 4.5, .22, 1.5, 1, -.12, .4, .6); }
   }
