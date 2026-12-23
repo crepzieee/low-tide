@@ -9,6 +9,7 @@ A first-person, open-world pirate game for Windows. Sail between 35 islands, rob
 ## What is in it
 
 - **Sailing** from the wheel in first person, with wind, cannons, hull leaks and six ships from a small sloop to a three-masted galleon
+- **An ocean** that rolls, breaks and streams with foam, turquoise at noon, gold at dusk and cobalt under the moon
 - **Sword fighting** with guards, chained cuts and heavy blows, plus bows, guns, a harpoon on a line and a ship's anchor
 - **Bosses and powers:** a grappling hook that swings you onto enemy ships, chain lightning, a horn that raises a ghost ship, and swords that throw fire, frost and poison
 - **Fifteen spells** from a wizard with a crooked tower: freeze a man and break him, walk on the sea, blow a crew off its deck, call down a star. The best four only come off dead bosses
@@ -22,6 +23,7 @@ A first-person, open-world pirate game for Windows. Sail between 35 islands, rob
 
 | | |
 |---|---|
+| ![Turquoise by day](pictures/sea-day.jpg) | ![Gold when the sun is low](pictures/sea-dusk.jpg) |
 | ![Drawing the longbow](pictures/hands.jpg) | ![Swinging onto an enemy ship](pictures/hook.jpg) |
 | ![At the wheel](pictures/wheel.jpg) | ![The drowned commodore](pictures/drowned-commodore.jpg) |
 | ![Guards in the navy fort](pictures/fort-guards.jpg) | ![A sword that throws fire](pictures/fire-sword.jpg) |

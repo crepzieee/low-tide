@@ -1,4 +1,4 @@
-LOW TIDE 1.8
+LOW TIDE 1.9
 
 Unzip the whole folder, then double-click "Low Tide.exe".
 Windows may say it does not know this app, because it is not signed by a company. Click "More info", then "Run anyway".
@@ -31,6 +31,16 @@ ENEMIES
 Two quick cuts stagger a skeleton. After that he swings straight through, so guard. Red ones burn, blue ones slow you, green ones poison. A powder monkey carries a keg: shoot him before he reaches you.
 A skull in the clouds hangs over an island under siege. Three waves, then the hoard is yours. If a mountain shakes, stay out of the red circles.
 Four more bosses wait on their islands. The Devil is on Devil's Thumb. Leave him for last.
+
+NEW IN 1.9
+A new ocean.
+- Bigger seas with sharp peaks. Foam breaks on the crests, slides down their backs and pulls out into long streaks.
+- Light comes through the tops of the waves.
+- The sea changes with the hour: turquoise by day, gold when the sun is low, cobalt with the moon on it at night, grey green in a storm.
+- Wind blows spray off the wave tops, and ships ride the new swell.
+- A brighter, hazier sky by day and a deep blue one at night.
+Fixed: shots and blades now land where you aim on the big dinosaurs.
+Both players in an online game need 1.9.
 
 NEW IN 1.8
 Thunderfoot, a new island far to the west. The chart only says "Here be dragons", and the chart is right. Land at the bone gate and walk in.
