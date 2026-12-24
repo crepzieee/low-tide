@@ -13,7 +13,7 @@ A first-person, open-world pirate game for Windows. Sail between 35 islands, rob
 - **Sword fighting** with guards, chained cuts and heavy blows, plus bows, guns, a harpoon on a line and a ship's anchor
 - **Bosses and powers:** a grappling hook that swings you onto enemy ships, chain lightning, a horn that raises a ghost ship, and swords that throw fire, frost and poison
 - **Fifteen spells** from a wizard with a crooked tower: freeze a man and break him, walk on the sea, blow a crew off its deck, call down a star. The best four only come off dead bosses
-- **The blood of the Sea King:** hold Shift in the water and go through it faster than any ship, through sharks and the sides of ships, then fly out onto somebody's deck
+- **The blood of the Sea King:** hold Shift in the water and go through it faster than most ships, through sharks and the sides of ships, then fly out onto somebody's deck
 - **A wanted level** with navy hunters and a commodore who remembers how your last fight ended
 - **Cursed treasure**, a fort heist, a crew you recruit and rescue, and any ship you can beat is yours to keep
 - **A home worth defending:** a sea monster's skeleton over the path, a tavern in an upturned hull, a trophy for every captain you beat, and raiders who sometimes come for your gold

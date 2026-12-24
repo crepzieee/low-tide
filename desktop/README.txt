@@ -33,8 +33,9 @@ A skull in the clouds hangs over an island under siege. Three waves, then the ho
 Four more bosses wait on their islands. The Devil is on Devil's Thumb. Leave him for last.
 
 NEW IN 2.1
-The Blood of the Sea King, 2500 gold from Old Fathom in the crooked tower at home. Hold Shift in the water and you go through it faster than any ship, wherever you look.
+The Blood of the Sea King, 2500 gold from Old Fathom in the crooked tower at home. Hold Shift in the water and you go through it faster than most ships, wherever you look.
 What you hit breaks: sharks in one go, sea monsters bleed, and three or four rams put an ordinary ship under. Aim up near a ship and you fly out of the water onto her deck.
+Every ship and boat is quicker. Yours is about a third faster, picks up speed in half the time and turns sharper. The enemies got faster too, but less than you did. The gale spell pushes harder.
 
 NEW IN 2.0.2
 You can no longer see through the sea from the beach or the deck. Jump in and it clears around you. No more button that puts you on another ship: V throws your hook where you look, there and back, from the start of the game. Or stay put and use the cannons.

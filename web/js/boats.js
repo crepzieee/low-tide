@@ -4,9 +4,9 @@ import { clamp, lerp, smooth } from './world.js';
 const V3 = T.Vector3, M4 = T.Matrix4, TR = (x, y, z) => new M4().makeTranslation(x, y, z), RY = a => new M4().makeRotationY(a), RZ = a => new M4().makeRotationZ(a), wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 // length, beam, how deep it sits, top speed, then where people go (feet, in the boat's own metres; the first one steers)
 export const BOATS = {
-  raft: { n: 'Raft', m: 'b_raft', L: 4.7, B: 3, draft: .2, max: 3.8, seats: [[0, .36, -1.05], [-.85, .36, .3], [.85, .36, .3]], stand: true, does: 'Take the tiller', how: 'W and S push off, A and D steer. The sail does the rest downwind.' },
-  row: { n: 'Rowing boat', m: 'b_row', L: 4.6, B: 1.62, draft: .28, max: 5.2, seats: [[0, -.52, -.42], [0, -.50, .88], [0, -.52, -1.82]], does: 'Take the oars', how: 'W and S row, A and D turn her. She goes where the ship will not.' },
-  cut: { n: 'Cutter', m: 'b_cut', L: 8.2, B: 2.7, draft: .6, max: 9.6, seats: [[.60, -.20, -2.95], [-.95, -.24, -1.3], [.95, -.24, -1.0], [-.95, -.24, .1]], does: 'Take the tiller', how: 'W lets the sails out, S takes them in, A and D steer. Quicker than the ship to turn.' } };
+  raft: { n: 'Raft', m: 'b_raft', L: 4.7, B: 3, draft: .2, max: 4.6, seats: [[0, .36, -1.05], [-.85, .36, .3], [.85, .36, .3]], stand: true, does: 'Take the tiller', how: 'W and S push off, A and D steer. The sail does the rest downwind.' },
+  row: { n: 'Rowing boat', m: 'b_row', L: 4.6, B: 1.62, draft: .28, max: 6.3, seats: [[0, -.52, -.42], [0, -.50, .88], [0, -.52, -1.82]], does: 'Take the oars', how: 'W and S row, A and D turn her. She goes where the ship will not.' },
+  cut: { n: 'Cutter', m: 'b_cut', L: 8.2, B: 2.7, draft: .6, max: 12.5, seats: [[.60, -.20, -2.95], [-.95, -.24, -1.3], [.95, -.24, -1.0], [-.95, -.24, .1]], does: 'Take the tiller', how: 'W lets the sails out, S takes them in, A and D steer. Quicker than the ship to turn.' } };
 
 export class Boat {
   constructor(w, k, id, x, z, yaw) {
