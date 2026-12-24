@@ -8,7 +8,7 @@ import { DK } from './brig.js';
 const V3 = T.Vector3, M4 = T.Matrix4, r2 = v => Math.round(v * 100) / 100, REACH = 46, SPEED = 230, PULL = 25, UP = new V3(0, 1, 0);
 /** key, name, words when you first get it, seconds between uses, who had it before you */
 export const POWERS = {
-  hook: { key: 'V', name: "Annick's hook", big: "Annick's hook", say: 'Press V and it flies where you look. Walls, trees, masts, ships, people. Let go with Space and you keep the speed.', cd: .9, from: 0 },
+  hook: { key: 'V', name: "Annick's hook", big: "Annick's hook", say: 'Your V hook now bites into anything you look at. Walls, trees, masts, ships, people. Let go with Space and you keep the speed.', cd: .9, from: 0 },
   storm: { key: 'Z', name: "Isaac's storm", big: "Isaac's storm", say: 'Press Z and it leaves through your left hand. It jumps from one to the next, and it loves water.', cd: 7, from: 2 },
   horn: { key: 'N', name: "Crane's horn", big: "Crane's horn", say: 'Press N. At sea a drowned ship comes up and fights beside you. On land she shells whoever is after you.', cd: 210, from: 1 } };
 /** What a full, held swing throws, by blade: which element, colour, damage, how far, how high it stands. */
@@ -48,21 +48,23 @@ export class Powers {
 
   // ---- the hook ----
   /** What the hook would bite into: dead ahead first, then a little to every side. */
-  aim() {
-    const [e, f] = this.A.look(), col = this.w.col; let foe = null, fs = .985; for (const q of this.F.l) { if (q.hp <= 0 || q.rise < .5) continue; const v = this.F.body(q).sub(e), L = v.length(); if (L > REACH || L < 1.5) continue; const s = v.dot(f) / L + clamp(1.4 / L, 0, .06); if (s > fs && !this.block(e, v.divideScalar(L), L - .6)) { fs = s; foe = q; } } if (foe) return { foe, q: this.F.body(foe) };
+  aim(plain) {
+    const [e, f] = this.A.look(), col = this.w.col; if (plain) return this.ship_(e, f); let foe = null, fs = .985; for (const q of this.F.l) { if (q.hp <= 0 || q.rise < .5) continue; const v = this.F.body(q).sub(e), L = v.length(); if (L > REACH || L < 1.5) continue; const s = v.dot(f) / L + clamp(1.4 / L, 0, .06); if (s > fs && !this.block(e, v.divideScalar(L), L - .6)) { fs = s; foe = q; } } if (foe) return { foe, q: this.F.body(foe) };
     for (const l of this.G.loot) { if (l.taken || l.hidden || l.isChest || l.kind === 'key' || l.c.distanceToSquared(e) > REACH * REACH) continue; const v = l.c.clone().sub(e), L = v.length(); if (L > 3 && v.dot(f) / L > .9985 - .02 / L && !this.block(e, v.divideScalar(L), L - .5)) return { loot: l, q: l.c.clone() }; }
     const r = new V3().crossVectors(f, UP).normalize(), u = new V3().crossVectors(r, f), all = col.items.filter(i => i.on && (i.dyn || i.c.distanceTo(e) < i.r + REACH)), try_ = (a, b, near = all) => { const v = f.clone().addScaledVector(r, a).addScaledVector(u, b).normalize(); return this.ray(e, v, near); }; let best;
     // from a deck, the ship over there wins over the rigging right in front of your nose
     if (this.p.ship) { const far = all.filter(i => i.ship && i.ship !== this.p.ship); if (far.length) for (const R of [0, .04, .09, .14]) { for (let i = 0; i < (R ? 8 : 1); i++) { const a = i / 8 * 6.283, h = try_(Math.cos(a) * R, Math.sin(a) * R, far); if (h?.it?.ship && (!best || h.d < best.d)) best = h; } if (best) return best; } }
     best = try_(0, 0); if (best) return best; for (const R of [.028, .06, .095]) { let bd = 1e9; for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283, h = try_(Math.cos(a) * R, Math.sin(a) * R); if (h && h.d < bd) { bd = h.d; best = h; } } if (best) return best; } return null;
   }
+  /** The plain boarding line everybody starts with: it bites into another ship and nothing else. */
+  ship_(e, f) { const r = new V3().crossVectors(f, UP).normalize(), u = new V3().crossVectors(r, f), l = this.w.col.items.filter(i => i.on && i.ship && i.ship !== this.p.ship); let best = null; if (l.length) for (const R of [0, .04, .09, .14]) { for (let i = 0; i < (R ? 8 : 1); i++) { const a = i / 8 * 6.283, h = this.ray(e, f.clone().addScaledVector(r, Math.cos(a) * R).addScaledVector(u, Math.sin(a) * R).normalize(), l); if (h?.it?.ship && h.it.ship !== this.p.ship && (!best || h.d < best.d)) best = h; } if (best) return best; } return null; }
   block(e, v, L) { return !!this.w.col.cast(e, v, L); }
   ray(e, v, near) {
     const w = this.w, c = w.col.cast(e, v, REACH, near), Q = this.A.quiver, s = { q: e, u: v, near: near.filter(i => i.ship), poles: w.col.poles }, L = c ? c.d : REACH, t = Q.trunk(s, L), m = Q.mast(s, L); let D = c ? c.d : REACH, r = c && { d: c.d, it: c.it, n: c.n }; if (t && t.d < D && t.d > 1) { D = t.d; r = { d: t.d, tall: true }; } if (m && m.d < D) { D = m.d; r = { d: m.d, it: m.it, tall: true }; }
     for (let k = 1.5; k < D; k += k < 14 ? .7 : 1.4) { const x = e.x + v.x * k, y = e.y + v.y * k, z = e.z + v.z * k, g = w.ground(x, z); if (y < g) { r = g > -1.5 ? { d: k, sand: true } : null; break; } if (y < -.5 && g < -1.5 && !this.p.under) { r = r && r.d < k ? r : null; break; } } if (!r || r.d < 1.6) return null; r.q = e.clone().addScaledVector(v, r.d); return r;
   }
   throw() {
-    if (this.h) return this.drop(true); if (this.cd.hook > 0) return; const p = this.p, a = this.aim(), [e, f] = this.A.look(), q = a ? a.q : e.clone().addScaledVector(f, REACH * .8), h = this.h = { q, t: 0, fly: Math.max(.05, q.distanceTo(e) / SPEED), a, on: false, still: 0, age: 0 }; if (p.gun || p.helm) this.O.leave();
+    if (this.h) return this.drop(true); if (this.cd.hook > 0) return; const p = this.p, a = this.aim(!this.has('hook')), [e, f] = this.A.look(), q = a ? a.q : e.clone().addScaledVector(f, REACH * .8), h = this.h = { q, t: 0, fly: Math.max(.05, q.distanceTo(e) / SPEED), a, on: false, still: 0, age: 0 }; if (p.gun || p.helm) this.O.leave();
     if (a?.it?.ship) { h.b = a.it.ship; h.l = q.clone().applyMatrix4(h.b.I); const l = h.l; if (!a.tall && l.y < DK + 1.4) { l.y = DK + 1.7; const m = h.b.half(l.z) - .2; l.x = clamp(l.x, -m, m); if (Math.abs(l.x) > m - .6) h.rail = Math.sign(l.x); }
       // onto a deck you always come down on your feet: the nearest clear planks behind whatever the claw bit
       const D = this.G.more.deck.of(h.b); if (D && h.b !== p.ship && this.w.geo[h.b.kind + '_plank']) h.to = new V3(...D.spot(clamp(l.x * .55, -2.4, 2.4), clamp(l.z, -9, 8.5))); }
@@ -135,7 +137,7 @@ export class Powers {
   tick(d) {
     const G = this.G, p = this.p, i = this.i; for (const k in this.cd) this.cd[k] = Math.max(0, this.cd[k] - d); if (G.state !== 'play') { this.h = this.cast = null; this.waveTick(d); this.glow.tick(d); return; }
     const on = p.active && !p.boat && !this.O.craft.pick && !this.O.cabin.pick && !this.O.craft.asleep, k1 = i.take('hook'), k2 = i.take('storm'), k3 = i.take('horn'); if (on) {
-      if (k1 && !this.has('hook') && !this.h) { const q = this.O.across(); if (q) q.go(); } if (k1 && this.has('hook') && !this.cast) this.throw(); if (k2 && this.has('storm') && !this.cast && !this.h && !p.gun && !p.helm) { if (this.cd.storm <= 0) { this.go('storm', .95); this.s.play('swing', .3, 2); } else this.s.play('step_rock1', .25, 1.8); }
+      if (k1 && !this.cast) this.throw(); { const g = this.O.ghost, b = this.O.ship; if (g.on && !g.sinking && !i.touch && p.ship === b && b.p.distanceTo(g.p) < 60) G.say('line', 'V throws a hook where you look. Swing over to her, or stay here and use the cannons. Your call.'); } if (k2 && this.has('storm') && !this.cast && !this.h && !p.gun && !p.helm) { if (this.cd.storm <= 0) { this.go('storm', .95); this.s.play('swing', .3, 2); } else this.s.play('step_rock1', .25, 1.8); }
       if (k3 && this.has('horn') && !this.cast && !this.h) { if (this.cd.horn <= 0) this.go('horn', 2.3); else this.hud.say(`The horn is cold. ${Math.ceil(this.cd.horn)} more seconds.`); } }
     const c = this.cast; if (c) { c.t += d; const u = c.t / c.len; if (c.k === 'm') this.G.more.magic.casting(c, d, this); else if (c.k === 'storm') { if (u < .36 && Math.random() < d * 60) { const q = this.palm(), r = () => (Math.random() - .5) * .5; this.glow.arc(q.clone().add(new V3(r(), r(), r())), q, .07, .55); } if (!c.done && u > .36) { c.done = true; this.cd.storm = POWERS.storm.cd; this.strike(); } } else { if (!c.blew && u > .24) { c.blew = true; this.s.play('horn', 1, .62); this.s.play('groan', .4, .5); } if (u > .24 && u < .80) p.trauma = Math.max(p.trauma, .20); if (!c.done && u > .46) { c.done = true; this.cd.horn = POWERS.horn.cd; if (this.A.guest) this.crew.act('horn'); else G.more.fleet.call(p.p, !!p.ship || !!p.swim); } } if (u >= 1) this.cast = null; }
     // the blade warms up while you hold it back

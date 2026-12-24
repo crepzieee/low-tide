@@ -57,7 +57,7 @@ setInterval(() => { if (document.hidden && game?.crew.on && game.state !== 'titl
 let last = 0, ft = 0, fn = 0; function step(dt, now, blind) {
   if (game.state === 'title') { const a = now * .00006, x = 16 + Math.sin(a) * 9; view.position.set(x - 26, world.ground(-10, 118) + 5.5, 116); view.lookAt(-30, 3, 40); view.updateMatrixWorld(true); world.low = 0; game.sail.tick(dt); world.setDay(.12); world.lamp = null; player.hand.visible = false; game.tick(dt); snd.bed('sea', .5); snd.bed('wind', .3); snd.bed('calm', .55); }
   else if (!paused || game.crew.on) { game.sail.tick(dt); player.tick(dt); game.arms.helm(dt); game.tick(dt); game.arms.quiver.draw(); game.more.draw(); if (game.state === 'dead') hold(); } hud.tick(game, dt); snd.tick();
-  const c = game.state === 'title' ? view : player.cam; if (blind) return; const wd = paused && !game.crew.on ? 0 : dt; world.update(wd, c); sea.tick(wd, c); r.info.reset(); scr.draw(world.scene, c, (1 - .65 * (world.night || 0)) * (world.uw ? .45 : 1) * (world.dry ? .6 : 1));
+  const c = game.state === 'title' ? view : player.cam; if (blind) return; const wd = paused && !game.crew.on ? 0 : dt; world.dip = game.state === 'play' && player.swim; world.update(wd, c); sea.tick(wd, c); r.info.reset(); scr.draw(world.scene, c, (1 - .65 * (world.night || 0)) * (world.uw ? .45 : 1) * (world.dry ? .6 : 1));
 }
 function frame(now) { requestAnimationFrame(frame); const ms = last ? now - last : 16.7; last = now; if (ms < 400) { adapt(ms, now); ft += ms; if (++fn === 30) { if (cfg.fps) $('#fps').textContent = `${Math.round(30000 / ft)} fps, ${scr.w}×${scr.h}`; ft = fn = 0; } } scr.begin(); step(Math.min(ms / 1000, .06) * (game?.more?.magic.slow ?? 1), now); scr.end(); }
 
