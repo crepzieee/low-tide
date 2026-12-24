@@ -1,4 +1,4 @@
-LOW TIDE 1.9
+LOW TIDE 2.0
 
 Unzip the whole folder, then double-click "Low Tide.exe".
 Windows may say it does not know this app, because it is not signed by a company. Click "More info", then "Run anyway".
@@ -31,6 +31,14 @@ ENEMIES
 Two quick cuts stagger a skeleton. After that he swings straight through, so guard. Red ones burn, blue ones slow you, green ones poison. A powder monkey carries a keg: shoot him before he reaches you.
 A skull in the clouds hangs over an island under siege. Three waves, then the hoard is yours. If a mountain shakes, stay out of the red circles.
 Four more bosses wait on their islands. The Devil is on Devil's Thumb. Leave him for last.
+
+NEW IN 2.0
+Three stretches of open sea have gone wrong. They are marked in red on the chart.
+- The Stillwater. The water turns to ink and something knocks on the hull from below. The Kraken: get out from under an arm when it rears up, cut it when it lies on the deck, cut it off the ship before she cracks. When everything stops and the eye comes up, shoot it.
+- The Lamp Road. The sun goes down in the middle of the day and there is a lantern on the water ahead. Watch for the glow going round under the ship. When it turns red, put a cannonball in its mouth.
+- The White Reach. Fog, and something standing in it. It only moves when nobody is looking. In a crew, take turns to blink.
+- Each one leaves gold and a weapon made out of a piece of it, and may drop a spell. They come back after a day and a half.
+- Storm seas are darker now.
 
 NEW IN 1.9
 A new ocean.

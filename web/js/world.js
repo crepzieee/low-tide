@@ -17,7 +17,7 @@ const place = (x, y, z, yaw = 0, s = 1, tiltX = 0, tiltZ = 0) => new M4().compos
 const TEX = ['rock_a', 'rock_n', 'timber_a', 'timber_n', 'wood_a', 'wood_n', 'emblem', 'crust_a', 'crust_n', 's_rip', 's_trod', 's_shell', 'g_moss', 'g_turf', 'noise', 'foam', 'mask', 'swell_d', 'swell_s', 'lace', 'caustic', 'reef', 'leaves', 'kelp', 'beast_dog', 'hands_a', 'hands_n'];
 // how many times its own size away a thing is still drawn, where the usual 150 is a waste
 const THIN = { whale: 32, ship_plank_far: 26, ship_plank: 26, ship_iron: 12, ship_spar: 30, lantern: 260, sloop: 60 };
-const JSONS = ['layout', 'height', 'rocks', 'props', 'cave', 'ship', 'brig', 'isle', 'isles', 'sea', 'fish', 'reefs', 'home', 'trees', 'hold', 'weeds', 'arms', 'den', 'wild', 'beasts', 'more', 'town', 'hands', 'cabin', 'steel', 'magic', 'fair', 'saur', 'dino'];
+const JSONS = ['layout', 'height', 'rocks', 'props', 'cave', 'ship', 'brig', 'isle', 'isles', 'sea', 'fish', 'reefs', 'home', 'trees', 'hold', 'weeds', 'arms', 'den', 'wild', 'beasts', 'more', 'town', 'hands', 'cabin', 'steel', 'magic', 'fair', 'saur', 'dino', 'deep'];
 export const ANIMALS = ['sardine', 'fusilier', 'neptune', 'parrot', 'knifejaw', 'lion', 'snap', 'trevally', 'cuda', 'grouper', 'tuna', 'moray', 'puffer', 'wrasse', 'anthias', 'chromis', 'clown', 'tang', 'ytang', 'butter', 'angel', 'hammer', 'blacktip', 'whaleshark', 'turtle', 'ray', 'shark', 'whale', 'redcrab', 'hermit', 'urchin', 'starfish']; TEX.push(...ANIMALS.map(n => 'fish_' + n));
 
 /** Things that never move: their place is worked out once and never looked at again. */
@@ -96,7 +96,7 @@ export class World {
   uniforms() {
     const v = x => ({ value: x }), c = () => v(new V3()); this.env = new T.WebGLCubeRenderTarget(64, { type: T.HalfFloatType, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter });
     this.u = { uT: v(0), uLow: v(0), uFlood: v(-6), uFront: v(-9999), uTop: v(5), uFogD: v(.001), uExp: v(1), uStorm: v(0), uShOn: v(0), uSun: c(), uSunC: c(), uSky: c(), uGnd: c(), uHz: c(), uCam: c(), uLampP: c(), uLampC: c(), uFireP: c(), uFireC: c(), uShM: v(new M4()), tSh: v(null),
-      tNoise: v(this.tex('noise')), tFoam: v(this.tex('foam', 2)), tH: v(this.tH), tLace: v(this.tex('lace', 2)), tOceanD: v(this.film('swell_d', 128, false)), tOceanS: v(this.film('swell_s', 256, true)), uSeaA: c(), uSeaB: c(), uSeaF: c(), tEnv: v(this.env.texture), tW: v(this.tW), uWm: v(new V3(this.wmap.x - this.wmap.s / 2, this.wmap.z - this.wmap.s / 2, this.wmap.n * this.wmap.s)), uObjI: v(new M4()), uShips: v([new M4(), new M4(), new M4()]), uShipS: v([new T.Vector4(), new T.Vector4(), new T.Vector4()]), uWind: v(new V3(0, 0, -1)), uSea: v(1), uUw: v(0), uSurf: v(0), uCave: v(0), uDen: v(0), uNight: v(0), uMoon: v(0), tCau: v(this.caustics()) };
+      tNoise: v(this.tex('noise')), tFoam: v(this.tex('foam', 2)), tH: v(this.tH), tLace: v(this.tex('lace', 2)), tOceanD: v(this.film('swell_d', 128, false)), tOceanS: v(this.film('swell_s', 256, true)), uSeaA: c(), uSeaB: c(), uSeaF: c(), uInk: v(new T.Vector4(0, 0, 1, 0)), uGlow: v(new T.Vector4(0, 0, 1, 0)), uGlowB: v(new T.Vector4(0, 0, 0, 1)), uGlowK: c(), tEnv: v(this.env.texture), tW: v(this.tW), uWm: v(new V3(this.wmap.x - this.wmap.s / 2, this.wmap.z - this.wmap.s / 2, this.wmap.n * this.wmap.s)), uObjI: v(new M4()), uShips: v([new M4(), new M4(), new M4()]), uShipS: v([new T.Vector4(), new T.Vector4(), new T.Vector4()]), uWind: v(new V3(0, 0, -1)), uSea: v(1), uUw: v(0), uSurf: v(0), uCave: v(0), uDen: v(0), uNight: v(0), uMoon: v(0), tCau: v(this.caustics()) };
   }
   mk(vs, fs, un = {}, opt = {}) {
     const uniforms = { ...this.u }; for (const k in un) uniforms[k] = { value: un[k] };
@@ -199,8 +199,8 @@ export class World {
   }
   /** The colour of the sea through the day: turquoise, then wine and gold when the sun is low, cobalt under the moon, slate in a storm. Deep colour, colour of light through a wave, foam. */
   seaTint(low, night, st) {
-    const u = this.u, S = (n, day, gold, dark, grey) => { const v = u[n].value.set(...day), m = (a, k) => { v.x = lerp(v.x, a[0], k); v.y = lerp(v.y, a[1], k); v.z = lerp(v.z, a[2], k); }; m(grey, st * .8); m(gold, low * .8); m(dark, night); };
-    S('uSeaA', [.0, .40, .355], [.030, .085, .125], [.0006, .013, .060], [.020, .085, .090]); S('uSeaB', [.0, 1.75, 1.32], [.42, .30, .20], [.001, .042, .165], [.07, .23, .21]); S('uSeaF', [1.9, 2.15, 2.15], [1.15, .72, .52], [.014, .070, .22], [.52, .60, .61]);
+    const u = this.u, S = (n, day, gold, dark, grey) => { const v = u[n].value.set(...day), m = (a, k) => { v.x = lerp(v.x, a[0], k); v.y = lerp(v.y, a[1], k); v.z = lerp(v.z, a[2], k); }; m(grey, st * .97); m(gold, low * .8); m(dark, night); };
+    S('uSeaA', [.0, .40, .355], [.030, .085, .125], [.0006, .013, .060], [.014, .062, .070]); S('uSeaB', [.0, 1.75, 1.32], [.42, .30, .20], [.001, .042, .165], [.050, .175, .165]); S('uSeaF', [1.9, 2.15, 2.15], [1.15, .72, .52], [.014, .070, .22], [.52, .60, .61]);
   }
   setDay(t) {
     if (Math.abs(t - this.day) < 1e-4) return; this.day = t; const u = this.u; if (this.night) { this.night = 0; u.uNight.value = u.uMoon.value = 0; u.uExp.value = 1; } const s = this.skyM.uniforms, el = key([24, 26, 20, 9], t) * D, az = key([-30, -12, 12, 24], t) * D, storm = smooth(.72, 1, t);

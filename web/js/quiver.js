@@ -49,7 +49,7 @@ export class Quiver {
     for (let i = 0; i < n; i++) {
       s.v.y -= s.K.g * (s.sub && s.k === 'harp' ? .2 : 1) * k; const L = s.v.length() * k; s.u.copy(s.v).normalize();
       if (s.mine && s.dmg) for (const f of A.foes) {
-        if (f.hp <= 0 || f.rise < .5) continue; const b = A.F.body(f), wet = KIND[f.k].wet, [, HH, R] = wet ? [0, 1, .9] : shape(f.k), t = clamp(b.clone().sub(s.q).dot(s.u), 0, L), at = s.q.clone().addScaledVector(s.u, t), head = !wet && at.y > b.y + .44 * HH; if (Math.hypot(at.x - b.x, at.z - b.z) >= R || Math.abs(at.y - b.y) >= HH) continue;
+        if (f.hp <= 0 || f.rise < .5) continue; const b = A.F.body(f, s.q, s.u), wet = KIND[f.k].wet, [, HH, R] = wet ? [0, 1 + (KIND[f.k].fat || 0) * .5, .9 + (KIND[f.k].deep ? KIND[f.k].fat : 0)] : shape(f.k), t = clamp(b.clone().sub(s.q).dot(s.u), 0, L), at = s.q.clone().addScaledVector(s.u, t), head = !wet && at.y > b.y + .44 * HH; if (Math.hypot(at.x - b.x, at.z - b.z) >= R || Math.abs(at.y - b.y) >= HH) continue;
         A.s.at('hit', b, 1, 12); A.F.freeze(f, .05); A.chips(f, at, s.u, 0, head); A.hud.mark?.(head); A.wound(f, s.dmg * (head ? 1.7 : 1), s.u, s.dmg > 2 ? 2 : 1, 0); s.q.copy(at); if (s.K.boom) { this.pop(s); return false; } if (s.k === 'harp' && !wet) A.yank(f); this.stick(s, DEEP, { foe: f, off: [at.x - f.x, at.y - f.y, at.z - f.z, f.yaw], u0: s.u.clone() }); return true;
       }
       const near = this.around(s), m = this.mast(s, L + .05); let h = w.col.cast(s.q, s.u, L + .05, near); if (m && !(h && h.d < m.d)) h = m; const p = this.trunk(s, L + .05); if (h && !(p && p.d < h.d)) { this.stick(s, h.d, { it: h.it }); return true; } if (p) { this.stick(s, p.d, { pole: p.p }); return true; }

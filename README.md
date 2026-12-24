@@ -18,11 +18,14 @@ A first-person, open-world pirate game for Windows. Sail between 35 islands, rob
 - **A home worth defending:** a sea monster's skeleton over the path, a tavern in an upturned hull, a trophy for every captain you beat, and raiders who sometimes come for your gold
 - **Things to do ashore:** get fired out of a cannon, ride a line down from an airship, fight round after round in a pit, shoot for prizes, play liar's dice, and catch 17 kinds of fish
 - **An island of dinosaurs:** raptor packs, three giants to hunt, and an egg you can steal and raise
+- **Three stretches of sea to stay out of:** a Kraken under water that turns to ink, an anglerfish the size of your ship behind a friendly light, and a pale giant in the fog that only moves when nobody is looking
 - **Reefs, caves, wrecks and sea life** to dive for, a day and night cycle, and a home island to build on
 - **Online co-op** for up to four players in the Windows version
 
 | | |
 |---|---|
+| ![The Pale Man at the rail](pictures/pale-man-breathes.jpg) | ![The Kraken comes up to look at you](pictures/kraken-eye.jpg) |
+| ![Arms over the deck](pictures/kraken-arms.jpg) | ![The Lamplighter on the rail](pictures/lamplighter-on-the-rail.jpg) |
 | ![Turquoise by day](pictures/sea-day.jpg) | ![Gold when the sun is low](pictures/sea-dusk.jpg) |
 | ![Drawing the longbow](pictures/hands.jpg) | ![Swinging onto an enemy ship](pictures/hook.jpg) |
 | ![At the wheel](pictures/wheel.jpg) | ![The drowned commodore](pictures/drowned-commodore.jpg) |

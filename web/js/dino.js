@@ -3,8 +3,8 @@ import * as T from 'three';
 import * as G from './glsl.js';
 import { clamp, lerp, smooth } from './world.js';
 const V3 = T.Vector3, M4 = T.Matrix4, unb = s => { const b = atob(s), a = new Uint8Array(b.length); for (let i = 0; i < a.length; i++) a[i] = b.charCodeAt(i); return a; }, sin = Math.sin, cos = Math.cos, TAU = 6.28318, frac = x => x - Math.floor(x);
-const BONES_ = /* glsl */`in vec4 ji, jw; uniform vec4 uB[BONES*3]; vec3 bn(int j, vec4 p){ return vec3(dot(uB[j*3],p),dot(uB[j*3+1],p),dot(uB[j*3+2],p)); } vec3 skin(vec4 P){ return bn(int(ji.x),P)*jw.x+bn(int(ji.y),P)*jw.y+bn(int(ji.z),P)*jw.z+bn(int(ji.w),P)*jw.w; }`;
-const V_DINO = G.COMMON + BONES_ + /* glsl */`in vec3 nrm; in vec4 col; in vec2 uv2; uniform vec4 uQ; out vec3 lp,wp,wn,vc; out vec2 vm; void main(){ vec3 p=position*uQ.w+uQ.xyz; lp=p; vec4 w=modelMatrix*vec4(skin(vec4(p,1.)),1.); wp=w.xyz; wn=mat3(modelMatrix)*skin(vec4(nrm,0.)); vc=col.rgb; vm=vec2(floor(uv2.x*10.2+.5),uv2.y); gl_Position=projectionMatrix*viewMatrix*w; }`;
+export const BONES_ = /* glsl */`in vec4 ji, jw; uniform vec4 uB[BONES*3]; vec3 bn(int j, vec4 p){ return vec3(dot(uB[j*3],p),dot(uB[j*3+1],p),dot(uB[j*3+2],p)); } vec3 skin(vec4 P){ return bn(int(ji.x),P)*jw.x+bn(int(ji.y),P)*jw.y+bn(int(ji.z),P)*jw.z+bn(int(ji.w),P)*jw.w; }`;
+export const V_DINO = G.COMMON + BONES_ + /* glsl */`in vec3 nrm; in vec4 col; in vec2 uv2; uniform vec4 uQ; out vec3 lp,wp,wn,vc; out vec2 vm; void main(){ vec3 p=position*uQ.w+uQ.xyz; lp=p; vec4 w=modelMatrix*vec4(skin(vec4(p,1.)),1.); wp=w.xyz; wn=mat3(modelMatrix)*skin(vec4(nrm,0.)); vc=col.rgb; vm=vec2(floor(uv2.x*10.2+.5),uv2.y); gl_Position=projectionMatrix*viewMatrix*w; }`;
 /** Skin: big flat scales with creases between them, wrinkles, grime below. Feathers and wet mouths by the number painted on the model. */
 const F_DINO = G.COMMON + G.LIGHT + /* glsl */`in vec3 lp,wp,wn,vc; in vec2 vm; uniform float uLook,uFlash,uFloor,uSc,uHeat; out vec4 o;
 vec3 h3(vec3 p){ p=fract(p*vec3(.1031,.1030,.0973)); p+=dot(p,p.yxz+33.33); return fract((p.xxy+p.yxx)*p.zyx); }

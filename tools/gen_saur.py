@@ -69,4 +69,31 @@ for i in range(n + 1):
     rows.append(r_); cols.append(cc); us.append([(k / 8, t * 2) for k in range(8)])
 b.loft('steel', rows, cols, us); wrapped(b, -.12, .105, .0165, (.06, .20, .20), 15); b.loft('gilt', [[(cos(g) * a_, y, sin(g) * a_ * 1.7 + .015) for g in circ(12)] for y, a_ in ((.09, .016), (.105, .029), (.14, .033), (.16, .026))], [[O1] * 12] * 4)
 V = [(s * .004, .15 + .30 * t, .075 + .085 * sin(pi * min(1, t * 1.15)) * v) for t in np.linspace(0, 1, 9) for v in (0, 1) for s in (1,)]; b.add('wrap', V, [[2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2] for i in range(8)], [(0, 0)] * 18, [C4((.55, .10, .02) if i % 2 == 0 else (.80, .42, .06)) for i in range(18)], False); b.tube('gilt', [(0, -.12, 0), (0, -.14, 0), (0, -.155, 0)], [.018, .024, .010], 9, [O1] * 3); b.done('w_talon')
+# ---- and three from the open sea: a beak, a tooth like glass, a finger ----
+BK = np.array((.030, .024, .022)); PA = np.array((.74, .73, .70))
+def beak(b, y0, s, k, L, w0, n=22):
+    """One half of a squid's beak: thick at the root, hooked at the point, hollow side in."""
+    rows, cols, us = [], [], []
+    for i in range(n + 1):
+        t = i / n; z = s * (.02 + L * (t - .10 * t * t)); y = y0 + .10 * sin(t * 2.2) * k - .27 * t ** 2.6 * k; w = w0 * (1 - t ** 1.9) ** .8 + .001; q = .040 * (1 - t ** 1.7) ** .85 + .0008; j = 1 + .05 * (i % 3 == 0); c = BK * (1.5 - t) + np.array((.16, .075, .030)) * max(0, .55 - t)
+        rows.append([(q * x * j, y + w * v * j, z) for x, v in ((0, 1), (.7, .72), (1, .1), (.62, -.55), (.12, -.95), (-.12, -.95), (-.62, -.55), (-1, .1), (-.7, .72))]); cols.append([C4(tuple(c), Q(.8, 1.25)) for _ in range(9)]); us.append([(v / 9, t * 3) for v in range(9)])
+    b.loft('lacq', rows, cols, us)
+b = M(); beak(b, .74, 1, 1, .40, .105); beak(b, .70, -1, .55, .20, .070, 14)
+b.loft('wrap', [[(cos(g) * a, y, sin(g) * a * 1.5) for g in circ(16)] for y, a in ((.56, .024), (.60, .044), (.68, .056), (.76, .056), (.83, .042), (.86, .020))], [[C4((.16, .035, .040), Q(.7, 1.3)) for _ in range(16)] for _ in range(6)])
+P = [(cos(a) * (.026 + .010 * sin(a * .5)), .10 + .44 * a / 22, sin(a) * (.026 + .010 * sin(a * .5))) for a in np.linspace(0, 22, 90)]; b.tube('wrap', P, [.013 * (.35 + .65 * i / 89) for i in range(90)], 8, [C4((.15, .030, .038), .8 + .4 * (i % 4 == 0)) for i in range(90)])
+for i in range(6, 90, 3): p = np.array(P[i]); d = np.array((p[0], 0, p[2])); d /= np.linalg.norm(d); r = .013 * (.35 + .65 * i / 89); b.tube('bone', [tuple(p + d * r * .7), tuple(p + d * r * 1.35)], [r * .62, r * .50], 7, [C4((.60, .42, .36))] * 2)
+wrapped(b, -.52, .14, .0185, (.10, .09, .085), 24); b.tube('haft', [(0, .12, 0), (0, .40, 0), (0, .84, 0)], [.019, .021, .023], 10, [C4((.10, .06, .035))] * 3); b.done('w_beak')
+b = M(); n = 30; rows, cols, us = [], [], []
+for i in range(n + 1):
+    t = i / n; y = .12 + .92 * t; z = .11 * t * t; w = .030 * (1 - t ** 1.8) ** .8 + .0007; q = .015 * (1 - t ** 1.6) ** .85 + .0005; c = np.array((.30, .13, .035)) * max(0, 1 - t * 2.4) + np.array((.62, .72, .66)) * (.55 + .45 * t); rows.append([(q * cos(g), y, z + w * sin(g)) for g in circ(10)]); cols.append([C4(tuple(c), 1 + .18 * (k % 2)) for k in range(10)]); us.append([(k / 10, t * 2) for k in range(10)])
+b.loft('lacq', rows, cols, us); b.loft('wrap', [[(cos(g) * a * (1 + .18 * sin(g * 5)), y, sin(g) * a * 1.6) for g in circ(20)] for y, a in ((.08, .018), (.105, .034), (.145, .037), (.185, .027), (.20, .016))], [[C4((.055, .028, .035), Q(.7, 1.4)) for _ in range(20)] for _ in range(5)])
+for s in (-1, 1): b.tube('lacq', [(0, .13, s * .045), (0, .19, s * .080), (0, .28, s * .088)], [.010, .008, .0008], 7, [C4((.55, .62, .55))] * 3)
+wrapped(b, -.13, .10, .0165, (.085, .045, .05), 16); b.tube('tide', [(0, -.128, 0), (0, -.140, 0), (0, -.160, 0), (0, -.182, 0), (0, -.196, 0)], [.006, .021, .027, .021, .004], 12, [C4((1.6, .72, .16))] * 5); b.done('w_fang')
+b = M(); J = [(0, .30, 0), (0, .62, .012), (0, .92, .0), (0, 1.16, -.035)]
+for i in range(3):
+    a, c = np.array(J[i]), np.array(J[i + 1]); r = (.036, .031, .026)[i]; b.tube('bone', [tuple(a + (c - a) * t) for t in np.linspace(-.04, 1.02, 9)], [r * k for k in (1.05, 1.22, .98, .80, .76, .80, .98, 1.18, .95)], 12, [C4(tuple(PA * (1 if k in (3, 4, 5) else .82) - np.array((0, .05, .03)) * (k in (1, 7))), Q(.92, 1.05)) for k in range(9)])
+b.tube('bone', [(0, 1.15, -.034), (0, 1.22, -.040), (0, 1.27, -.040)], [.027, .023, .008], 12, [C4(tuple(PA))] * 3); rows = [[(x * w, y, -.040 + z0 + .012 * (1 - x * x) * (1 - t) + .008) for x in (-1, -.5, 0, .5, 1)] for t, y, w, z0 in ((0, 1.17, .019, .012), (.3, 1.24, .020, .014), (.6, 1.34, .016, .008), (.85, 1.42, .009, -.006), (1, 1.47, .001, -.018))]
+b.loft('lacq', [r + [(x, y, z - .004) for x, y, z in r[::-1]] for r in rows], [[C4((.22, .17, .12), 1.4 - .25 * i)] * 10 for i in range(5)]); b.tube('haft', [(0, y, 0) for y in (-.80, -.4, 0, .22, .34)], [.017, .019, .0195, .021, .027], 10, [C4((.12, .11, .105))] * 5)
+for y0, y1, r in ((-.12, .10, .021), (.22, .36, .034)): m = 150; b.tube('wrap', [(cos(a) * r, y0 + (y1 - y0) * j / m, sin(a) * r) for j in range(m + 1) for a in [j / m * 11 * 2 * pi]], .0056, 5, [C4((.33, .32, .30))] * (m + 1))
+b.done('w_finger')
 bl.save(sys.argv[1] + '/saur.blend')
