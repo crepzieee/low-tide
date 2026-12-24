@@ -17,7 +17,7 @@ const place = (x, y, z, yaw = 0, s = 1, tiltX = 0, tiltZ = 0) => new M4().compos
 const TEX = ['rock_a', 'rock_n', 'timber_a', 'timber_n', 'wood_a', 'wood_n', 'emblem', 'crust_a', 'crust_n', 's_rip', 's_trod', 's_shell', 'g_moss', 'g_turf', 'noise', 'foam', 'mask', 'swell_d', 'swell_s', 'lace', 'caustic', 'reef', 'leaves', 'kelp', 'beast_dog', 'hands_a', 'hands_n'];
 // how many times its own size away a thing is still drawn, where the usual 150 is a waste
 const THIN = { whale: 32, ship_plank_far: 26, ship_plank: 26, ship_iron: 12, ship_spar: 30, lantern: 260, sloop: 60 };
-const JSONS = ['layout', 'height', 'rocks', 'props', 'cave', 'ship', 'brig', 'isle', 'isles', 'sea', 'fish', 'reefs', 'home', 'trees', 'hold', 'weeds', 'arms', 'den', 'wild', 'beasts', 'more', 'town', 'hands', 'cabin', 'steel', 'magic', 'fair', 'saur', 'dino', 'deep'];
+const JSONS = ['layout', 'height', 'rocks', 'props', 'cave', 'ship', 'brig', 'isle', 'isles', 'sea', 'fish', 'reefs', 'home', 'trees', 'hold', 'weeds', 'arms', 'den', 'wild', 'beasts', 'more', 'town', 'hands', 'cabin', 'steel', 'magic', 'fair', 'saur', 'dino', 'deep', 'rig'];
 export const ANIMALS = ['sardine', 'fusilier', 'neptune', 'parrot', 'knifejaw', 'lion', 'snap', 'trevally', 'cuda', 'grouper', 'tuna', 'moray', 'puffer', 'wrasse', 'anthias', 'chromis', 'clown', 'tang', 'ytang', 'butter', 'angel', 'hammer', 'blacktip', 'whaleshark', 'turtle', 'ray', 'shark', 'whale', 'redcrab', 'hermit', 'urchin', 'starfish']; TEX.push(...ANIMALS.map(n => 'fish_' + n));
 
 /** Things that never move: their place is worked out once and never looked at again. */
@@ -131,7 +131,7 @@ export class World {
   }
 
   unpack() {
-    for (const f of ['rocks', 'props', 'cave', 'ship', 'brig', 'isle', 'sea', 'fish', 'home', 'trees', 'hold', 'weeds', 'arms', 'den', 'wild', 'more', 'town', 'cabin', 'steel', 'magic', 'fair', 'saur', 'reefs']) for (const [n, d] of Object.entries(f === 'reefs' ? this.A.reefs.geo : this.A[f])) this.geom(n, d);
+    for (const f of ['rocks', 'props', 'cave', 'ship', 'brig', 'isle', 'sea', 'fish', 'home', 'trees', 'hold', 'weeds', 'arms', 'den', 'wild', 'more', 'town', 'cabin', 'steel', 'magic', 'fair', 'saur', 'rig', 'reefs']) for (const [n, d] of Object.entries(f === 'reefs' ? this.A.reefs.geo : this.A[f])) this.geom(n, d);
     for (const [n, c] of [['palm0', .55], ['palm1', .6]]) this.tiny(n, c); for (const f of ['rocks', 'props', 'cave', 'ship', 'brig', 'isle', 'sea', 'fish', 'home', 'trees', 'hold', 'weeds', 'arms', 'isles', 'height']) this.A[f] = null; this.reefD = { spots: this.A.reefs.spots, mod: this.A.reefs.mod }; this.A.reefs = null;
   }
   /** The other hulls come in quietly after the game has started, a piece at a time, so nobody waits for a ship they do not own. */
@@ -159,7 +159,7 @@ export class World {
   scatter(n, list, { swap, cell = 60, cast = true, vis = 0, sink = 0, tilt = 0, far = 0, tiny = false } = {}) {
     const cells = new Map(), M = new M4(), leafy = this.geo[n].names.includes('foliage'); let land = 0;
     for (const p of list) { const k = `${Math.floor(p[0] / cell)},${Math.floor(p[2] / cell)}` + (leafy ? `,${((b => b < 5 ? b : 0)(landAt(this, p[0], p[2])))}` : ''); if (!cells.has(k)) cells.set(k, []); cells.get(k).push(p); }
-    const make = (name, l) => { const e = this.geo[name], o = new T.InstancedMesh(e.g, this.matsFor(n, land ? { ...swap, foliage: 'foliage_' + land } : swap), l.length); o.name = name; l.forEach((p, i) => { o.setMatrixAt(i, M.multiplyMatrices(this.xf(p, sink, tilt), e.deq)); if (/^(tree|palm|bush|grass|nana|coco|sgrape)/.test(name)) { if (!this.inst.has(p)) this.inst.set(p, []); this.inst.get(p).push([o, i]); } }); o.computeBoundingSphere(); o.matrixAutoUpdate = false; still(o); this.scene.add(o); return o; };
+    const make = (name, l) => { const e = this.geo[name], o = new T.InstancedMesh(e.g, this.matsFor(n, land ? { ...swap, foliage: 'foliage_' + land } : swap), l.length); o.name = name; l.forEach((p, i) => { o.setMatrixAt(i, M.multiplyMatrices(this.xf(p, sink, tilt), e.deq)); if (/^(tree|palm|bush|grass|nana|coco|sgrape|fr_)/.test(name)) { if (!this.inst.has(p)) this.inst.set(p, []); this.inst.get(p).push([o, i]); } }); o.computeBoundingSphere(); o.matrixAutoUpdate = false; still(o); this.scene.add(o); return o; };
     for (const [id, l] of cells) { land = +(id.split(',')[2] || 0); const o = make(n, l); if (cast) { if (this.geo[n + '_cast']) { const c = make(n + '_cast', l); c.removeFromParent(); this.casters.push(c); } else this.casters.push(o); } if (far) this.lods.push([o, make(n + '_far', l), far * this.q.far, tiny ? make(n + '_tiny', l) : null]); const top = Math.max(...l.map(p => p[4])), e = this.geo[n], R = Math.max(70, e.g.boundingSphere.radius * e.sc * top * 150) + o.boundingSphere.radius; this.culls.push([o, R]); if (far) { this.culls.push([this.lods.at(-1)[1], R]); if (tiny) this.culls.push([this.lods.at(-1)[3], 1050 * this.q.far + o.boundingSphere.radius]); } if (vis) this.vis.push([o, vis * this.q.far]); }
   }
   /** Takes a placed model out of the world again. */

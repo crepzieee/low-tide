@@ -13,6 +13,7 @@ import { Events } from './events.js';
 import { Person } from './people.js';
 import { guise } from './fleet.js';
 import { ARMS, AMMO, KIT } from './arms.js';
+import { FRUIT } from './fruit.js';
 const r3 = v => Math.round(v * 1000) / 1000, V3 = T.Vector3, M4 = T.Matrix4, at = (x, y, z, yaw = 0, s = 1) => new M4().makeTranslation(x, y, z).multiply(new M4().makeRotationY(yaw)).multiply(new M4().makeScale(s, s, s)), pick = a => a[Math.random() * a.length | 0], CHART = new V3(-1.4, 4.9, -12.6), DOCK = [-40.8, 58, Math.PI];
 export const WARES = [['map', 60, 'Treasure map', 'Marks a buried chest on your chart.'], ['shot', 40, 'Thirty cannonballs', 'Rowed out and stacked in your magazine.']];
 /** What the shipwright does to the ship you have. Stays with you when you change ships. */
@@ -98,6 +99,7 @@ export class Open {
     const G = this.G, guest = this.crew?.guest, [what, id] = k.split(':'), pay = n => { G.bank -= n; this.s.play('deposit', .8); G.save(); return true; };
     if (what === 'raid' || what === 'escort' || what === 'sell') return G.more.fleet.buy(what, id); if (what === 'bribe') return G.more.law.bribe(); if (what === 'none') return false; if (what === 'spell' || what === 'deep' || what === 'well') { const c = G.more.magic.buy(what, id); return c ? pay(Math.max(0, c)) : false; }
     if (what === 'arm') { const A = ARMS[id]; if (G.arms.have.includes(id) || G.bank < A.price) return false; G.arms.give(id); return pay(A.price); }
+    if (what === 'fruit') { const F = FRUIT[id]; if (!F || G.bank < F[2] || !this.craft.larder.got(id)) return false; return pay(F[2]); }
     if (what === 'kit') { const K = KIT[id]; if (!K || G.gear.kit.has(id) || G.bank < K[0]) return false; G.gear.kit.add(id); this.hud.gain(K[1]); return pay(K[0]); }
     if (what === 'ammo') { const [, n, c] = AMMO[id]; if (G.bank < c || !G.arms.stock(id, n)) return false; return pay(c); }
     if (what === 'ship') { const S = SHIPS[id], have = id === 'tide' || this.own.fleet?.includes(id); if (!have && G.bank < S[0]) return false; if (!this.docked()) return false; if (guest && have) return false; { const q = G.more.fleet.l.find(q => q.k === id); if (q) { if (q.st === 'raid' || guest) return false; if (G.more.fleet.b.spec === id) G.more.fleet.park(); q.st = 'port'; } } this.own.fleet = [...new Set([...(this.own.fleet || []), id])]; this.own.ship = id; this.fit(); this.crew?.act('own', k); if (guest && G.saved) { G.saved.own ||= {}; G.saved.own.fleet = [...new Set([...(G.saved.own.fleet || []), id])]; G.saved.own.ship = id; } this.hud.say(`${S[1]} is at the pier.`); if (!have) G.log.add('fleet'); return pay(have ? 0 : S[0]); }

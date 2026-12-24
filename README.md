@@ -11,6 +11,8 @@ A first-person, open-world pirate game for Windows. Sail between 35 islands, rob
 - **Sailing** from the wheel in first person, with wind, cannons, hull leaks and six ships from a small sloop to a three-masted galleon
 - **An ocean** that rolls, breaks and streams with foam, turquoise at noon, gold at dusk and cobalt under the moon
 - **Sword fighting** with guards, chained cuts and heavy blows, plus bows, guns, a harpoon on a line and a ship's anchor
+- **Seventeen outfits that are armour:** each has its own health, from a red coat to the Devil's plate, and the best ones do something extra
+- **Fruit that heals:** shake down coconuts and mangoes, pick pineapples and melons off the sand, and eat them in the middle of a fight
 - **Bosses and powers:** a grappling hook that swings you onto enemy ships, chain lightning, a horn that raises a ghost ship, and swords that throw fire, frost and poison
 - **Fifteen spells** from a wizard with a crooked tower: freeze a man and break him, walk on the sea, blow a crew off its deck, call down a star. The best four only come off dead bosses
 - **The blood of the Sea King:** hold Shift in the water and go through it faster than most ships, through sharks and the sides of ships, then fly out onto somebody's deck
@@ -25,6 +27,7 @@ A first-person, open-world pirate game for Windows. Sail between 35 islands, rob
 
 | | |
 |---|---|
+| ![Eight of the outfits](pictures/outfits.jpg) | ![Pineapple, the good one](pictures/pineapple.jpg) |
 | ![Blood of the Sea King](pictures/sea-king.jpg) | ![Guards in the navy fort](pictures/fort-guards.jpg) |
 | ![The Pale Man at the rail](pictures/pale-man-breathes.jpg) | ![The Kraken comes up to look at you](pictures/kraken-eye.jpg) |
 | ![Arms over the deck](pictures/kraken-arms.jpg) | ![The Lamplighter on the rail](pictures/lamplighter-on-the-rail.jpg) |
@@ -39,7 +42,7 @@ A first-person, open-world pirate game for Windows. Sail between 35 islands, rob
 | ![The stone king in the home bay](pictures/king.jpg) | ![Down the line from the airship](pictures/zip.jpg) |
 | ![Grandmother, a very old tyrant](pictures/tyrant.jpg) | ![Old Ironhorn, mid charge](pictures/ironhorn.jpg) |
 | ![The Tide Queen in her lagoon](pictures/tide-queen.jpg) | ![Longnecks in the valley](pictures/longneck.jpg) |
-| ![Rounds in the pit](pictures/pit.jpg) | |
+| ![Rounds in the pit](pictures/pit.jpg) | ![A ship's gun with a handle on it](pictures/swivel-gun.jpg) |
 
 ## How it is built
 

@@ -26,7 +26,7 @@ void main(){ gX=dFdx(wp); gY=dFdy(wp); vec3 g=normalize(wn)*(gl_FrontFacing?1.:-
   else if(kind<6.5){ a=vec3(.038,.017,.008)*(.6+.8*n0); n=bump(n,n1*.0005,1.); ro=.46; }
   else { a=vec3(.02,.22,.12); ro=.08; } }
  vec3 c=lit(a,n,ro,me,uIn*ao,wp,g); float nl=dot(n,uSun); if(skin>0.) c+=a*vec3(1.,.30,.17)*skin*uSunC*smoothstep(-.42,.12,nl)*(1.-smoothstep(.0,.5,nl))*.17*ao*shadow(wp,g); c+=a*vec3(1.05,.60,.27)*uDen*(.55+.45*n.y)*ao;
- if(uCoat.a>3.5&&kind>.5&&kind<2.5){ float f=pow(1.-max(dot(g,normalize(uCam-wp)),0.),2.); c+=vec3(.02,.50,.26)*(.12+f*.9); }
+ if(uCoat.a>3.5&&kind>.5&&kind<2.5){ float f=pow(1.-max(dot(g,normalize(uCam-wp)),0.),2.); if(uCoat.a<4.5) c+=vec3(.02,.50,.26)*(.12+f*.9); else { float q=abs(texture(tNoise,vuv*vec2(5.,5.)).r-.5), r=smoothstep(.045,.0,q)*(.55+.45*sin(uT*1.7+vuv.y*30.)); c+=vec3(1.9,.36,.03)*r+vec3(.30,.03,.0)*f; } }
  o=vec4(tone(fogc(c,wp)),1.); }`;
 
 /** Outfits with their sleeves rolled up; everyone else wears a coat. */

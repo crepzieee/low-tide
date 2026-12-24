@@ -8,7 +8,7 @@ import { SHIPS, SKIFFS } from './open.js';
 import { HOUSES } from './town.js';
 import { Person } from './people.js';
 import { Gear } from './gear.js';
-const ARMED = Object.keys(ARMS), V3 = T.Vector3, M4 = T.Matrix4, VER = 19, ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', MAX = 4, LOOKS = ['captain', 'gunner', 'mate', 'cook'], turn = (a, b, k) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * k, num = v => Number.isFinite(v) ? v : 0, r3 = v => Math.round(v * 1000) / 1000;
+const ARMED = Object.keys(ARMS), V3 = T.Vector3, M4 = T.Matrix4, VER = 20, ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', MAX = 4, LOOKS = ['captain', 'gunner', 'mate', 'cook'], turn = (a, b, k) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * k, num = v => Number.isFinite(v) ? v : 0, r3 = v => Math.round(v * 1000) / 1000;
 const broker = new URLSearchParams(location.search).get('broker');
 
 /** Another pirate, as you see them. */

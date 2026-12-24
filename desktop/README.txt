@@ -1,4 +1,4 @@
-LOW TIDE 2.1
+LOW TIDE 2.2
 
 Unzip the whole folder, then double-click "Low Tide.exe".
 Windows may say it does not know this app, because it is not signed by a company. Click "More info", then "Run anyway".
@@ -31,6 +31,14 @@ ENEMIES
 Two quick cuts stagger a skeleton. After that he swings straight through, so guard. Red ones burn, blue ones slow you, green ones poison. A powder monkey carries a keg: shoot him before he reaches you.
 A skull in the clouds hangs over an island under siege. Three waves, then the hoard is yours. If a mountain shakes, stay out of the red circles.
 Four more bosses wait on their islands. The Devil is on Devil's Thumb. Leave him for last.
+
+NEW IN 2.2
+- Outfits are armour now. Every outfit has its own health, from 100 for the red coat to 300 for the Devil's plate, and the bar at the bottom always shows what you have left. Eight new ones at Pell's: shark hunter, witch-finder, wolf furs, conquistador, bone armour, ivory admiral, the Sun King and the Devil's plate. Each new one does something extra.
+- Fruit heals. Bananas 25, coconuts 40, mangoes 55, dragonfruit 60, watermelons 80, pineapples 130. Press H and the game picks the best fit, or choose one in the bag (Tab). Dragonfruit makes you hit a third harder for half a minute.
+- Pineapples, melons and dragonfruit grow on the ground on most islands. Walk over one to take it. They grow back every day. Sabine at home and Mother Quill in Port Mercy sell all six.
+- Eight new weapons at Hagan's: boarding pike, spiked mace, obsidian sword, halberd, claymore, repeating crossbow, six-shot pepperbox and a swivel gun.
+- Crane's horn is a proper horn again.
+- Everyone who plays together needs 2.2.
 
 NEW IN 2.1
 The Blood of the Sea King, 2500 gold from Old Fathom in the crooked tower at home. Hold Shift in the water and you go through it faster than most ships, wherever you look.

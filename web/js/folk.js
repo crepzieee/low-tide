@@ -23,6 +23,9 @@ const VILLAGE = [
   ['Dockhand Pim', 'gunner', [.9, 1, 1.1], [-27.4, 129.6, -24, 131], 'work', ['Nell sells a little sloop that turns on a coin. And a galleon. The galleon has opinions about shallow water.', 'A bigger sack means fewer trips. Pell sells those.', 'Press L for your log. Every line in it pays.']],
   ['Widow Crane', 'trader', [1.05, .9, 1], [[-14, 199], [2, 214], [10, 226], [24, 214], [14, 201], [2, 206]], 'idle', ['Those three houses are for sale. Pull the boards off one and it is yours.', 'Pell pays better if you own a good address. People are like that.', "The Devil lives on Devil's Thumb. Bring food. Bring a better sword than that."]] ];
 
+/** Who sells fruit, and what the prompt says. */
+const GROCER = { 'Mother Quill': 'Buy fruit from Mother Quill', Sabine: 'Buy fruit from Sabine' };
+
 export class Folk {
   constructor(O) {
     const w = this.w = O.w; this.O = O; this.l = []; const P = w.sites['Port Mercy'], X = P.x, Z = P.z + 62, g = (x, z) => w.ground(x, z);
@@ -30,6 +33,7 @@ export class Folk {
     for (const [name, who, tint, s, act, say] of VILLAGE) { const path = Array.isArray(s[0]) ? s : null, [x, z] = path ? path[0] : s, yaw = path ? 0 : Math.atan2(s[2] - x, s[3] - z), q = { name, act, say, n: 0, x, z, y: g(x, z) + .02, yaw, home: yaw, p: new Person(w.cast, who, { tint }) }; if (path) Object.assign(q, { path, leg: 1, rest: 0 }); else w.col.pole(x, q.y, z, .28, 1.8); this.l.push(q); }
     const c = w.camp; for (const [name, who, s, act, say] of CAMP) { const x = c.x + s.sit[0], z = c.z + s.sit[1]; this.l.push({ name, act, say, n: 0, x, z, y: c.y, yaw: Math.atan2(c.x - x, c.z - z), home: Math.atan2(c.x - x, c.z - z), sit: .50, p: new Person(w.cast, who, { tint: [.86, .92, 1.05] }) }); const q = this.l.at(-1); q.on = () => { const t = O.G.tale; if (!t.story) return this.talk(q); q.busy = 9; O.hud.story(name, t.story, () => t.tell('talk')); }; }
     for (const [name, who, tint, ask, k] of HOME) { const [x, z, yaw] = O[k], y = g(x, z) + .02; w.col.pole(x, y, z, .28, 1.8); this.l.push({ name, ask, act: k === 'smith' ? 'work' : k === 'pell' ? 'talk' : 'look', say: ['.'], n: 0, x, z, y, yaw, home: yaw, p: new Person(w.cast, who, { tint }), on: () => k === 'pell' ? O.G.gear.trade() : O.hud[k](O) }); }
+    for (const q of this.l) if (GROCER[q.name]) { q.ask = GROCER[q.name]; q.on = () => O.hud.fruit(O, q.name, q.say[q.n++ % q.say.length]); }
   }
   /** Who is in front of the player, close enough to talk. */
   near(p) { let b = null, bd = 9; const fx = -Math.sin(p.yaw), fz = -Math.cos(p.yaw); for (const q of this.l) { if (q.off || !q.say.length) continue; const x = q.x - p.p.x, z = q.z - p.p.z, D = Math.hypot(x, z); if (D < bd && D < (q.ask ? 3.6 : 2.5) && Math.abs(q.y - p.p.y) < 2 && (x * fx + z * fz) / (D || 1) > .75) { b = q; bd = D; } } return b; }

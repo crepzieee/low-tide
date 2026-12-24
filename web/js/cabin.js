@@ -71,7 +71,7 @@ export class Cabin {
   husk(q) { const l = this.G.add(q.kind, at(0, -80, 0), 0, 't' + q.u); Object.assign(l, { gold: q.gold, kg: q.kg, name: q.name, loose: true, isle: true, taken: true }); l.show(false); return l; }
   clean(q) { return q && typeof q === 'object' && this.G.kinds[q.kind] && this.keeps(q) ? { u: String(q.u).slice(0, 12), kind: q.kind, name: String(q.name).slice(0, 40), gold: clamp(num(q.gold) | 0, 0, 5000), kg: clamp(num(q.kg), 0, 40), isChest: !!q.isChest } : null; }
   openBox() {
-    const G = this.G, H = this.hud, B = this.B, el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }, NAME = { w: 'Wood', s: 'Stone', f: 'Fibre', r: 'Fruit' }, TOP = { w: 60, s: 40, f: 40, r: 10 }; this.boxed = true; this.s.play('chest', .8);
+    const G = this.G, H = this.hud, B = this.B, el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }, NAME = { w: 'Wood', s: 'Stone', f: 'Fibre', r: 'Fruit' }, TOP = { w: 60, s: 40, f: 40, r: 12 }; this.boxed = true; this.s.play('chest', .8);
     const group = l => { const m = new Map(); for (const q of l) { const k = `${q.name}|${q.gold}`; m.has(k) ? m.get(k).push(q) : m.set(k, [q]); } return [...m.values()]; }, btn = (t, f, off) => { const b = H.btn(t, f); b.disabled = !!off; return b; };
     const row = (pic, n, t, ...b) => { const r = el('div', 'ware pic'), d = el('div'); d.append(el('b', '', n), el('span', '', t)); r.append(icon(pic), d, ...b); return r; }, pic = q => q.isChest ? 'chest' : GOODS[q.kind] || 'sack', done = () => { G.save(); this.s.play('deposit', .4, 1.2); draw(); };
     const draw = () => {
