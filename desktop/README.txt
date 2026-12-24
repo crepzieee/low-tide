@@ -1,4 +1,4 @@
-LOW TIDE 2.0.2
+LOW TIDE 2.1
 
 Unzip the whole folder, then double-click "Low Tide.exe".
 Windows may say it does not know this app, because it is not signed by a company. Click "More info", then "Run anyway".
@@ -6,7 +6,7 @@ Windows may say it does not know this app, because it is not signed by a company
 WASD walk or swim, Shift run, Space jump, E use
 M chart, F lantern, G drop your last find, right mouse spyglass
 Swimming: look down and press W to dive. You swim where you look. Space goes up, C goes down.
-You cannot drown. Light the lantern (F) in caves. A fin at the surface is a shark: it can bite, and it can be killed.
+With the Sea King's blood, hold Shift to go like a shot. You cannot drown. Light the lantern (F) in caves. A fin at the surface is a shark: it can bite, and it can be killed.
 
 THE STORY
 Talk to Marrow, the old cook by the fire. The gold line in the top left corner always says what to do next, and red marks on the compass and the chart show where.
@@ -31,6 +31,10 @@ ENEMIES
 Two quick cuts stagger a skeleton. After that he swings straight through, so guard. Red ones burn, blue ones slow you, green ones poison. A powder monkey carries a keg: shoot him before he reaches you.
 A skull in the clouds hangs over an island under siege. Three waves, then the hoard is yours. If a mountain shakes, stay out of the red circles.
 Four more bosses wait on their islands. The Devil is on Devil's Thumb. Leave him for last.
+
+NEW IN 2.1
+The Blood of the Sea King, 2500 gold from Old Fathom in the crooked tower at home. Hold Shift in the water and you go through it faster than any ship, wherever you look.
+What you hit breaks: sharks in one go, sea monsters bleed, and three or four rams put an ordinary ship under. Aim up near a ship and you fly out of the water onto her deck.
 
 NEW IN 2.0.2
 You can no longer see through the sea from the beach or the deck. Jump in and it clears around you. No more button that puts you on another ship: V throws your hook where you look, there and back, from the start of the game. Or stay put and use the cannons.
